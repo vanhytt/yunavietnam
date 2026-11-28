@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FDF8F3;
+  --foreground: #232E18;
   --primary: #E67E22;
   --primary-hover: #D97706;
   --secondary: #3F4E2C;
   --secondary-dark: #1E293B;
+  --warm-cream: #FDF8F3;
+  --warm-cream-alt: #F9EFE6;
+  --warm-card: #FFFDFB;
+  --warm-border: #EADCCF;
+  --text-muted: #5C554B;
 }
 
 @theme inline {
@@ -18,6 +23,7 @@
   --color-secondary-dark: var(--secondary-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
 * {
@@ -29,3 +35,134 @@ body {
   color: var(--foreground);
   font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
+
+/* ==========================================================================
+   Animated RGB Aurora & Ambient Mesh Gradient (GPU-Accelerated)
+   ========================================================================== */
+
+@keyframes aurora-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(45px, -35px, 0) scale(1.12) rotate(12deg);
+  }
+  66% {
+    transform: translate3d(-35px, 30px, 0) scale(0.95) rotate(-10deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-55px, -45px, 0) scale(1.18) rotate(-18deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(65px, 40px, 0) scale(1.15) rotate(22deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(0deg);
+  }
+}
+
+@keyframes aurora-drift-4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-45px, 45px, 0) scale(0.9) rotate(-15deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.1) rotate(0deg);
+  }
+}
+
+@keyframes rgb-aurora-sweep {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(28deg);
+  }
+  100% {
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes rgb-border-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-orb-1 {
+  animation: aurora-drift-1 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-orb-2 {
+  animation: aurora-drift-2 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-orb-3 {
+  animation: aurora-drift-3 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-orb-4 {
+  animation: aurora-drift-4 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-sweep {
+  animation: rgb-aurora-sweep 16s ease-in-out infinite;
+  will-change: filter;
+}
+
+.aurora-border-animated {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 0, 0.75),
+    rgba(236, 72, 153, 0.55),
+    rgba(59, 130, 246, 0.65),
+    rgba(16, 185, 129, 0.65),
+    rgba(243, 156, 18, 0.75)
+  );
+  background-size: 250% 250%;
+  animation: rgb-border-shift 12s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .aurora-orb-3,
+  .aurora-orb-4,
+  .aurora-sweep,
+  .aurora-border-animated {
+    animation: none !important;
+  }
+}
+
+

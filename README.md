@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YUNA Việt Nam - Landing Page
 
-## Getting Started
+Modern, professional B2B/B2C landing page for YUNA VIỆT NAM (Chinese sourcing and supply services).
 
-First, run the development server:
+## 🎨 Design System
+
+- **Framework**: Next.js 16 (App Router) + React 19 + Tailwind CSS 4
+- **Icons**: Lucide React
+- **Fonts**: Inter & Plus Jakarta Sans (Vietnamese support)
+- **Color Palette**:
+  - Primary Orange: `#E67E22` / `#D97706`
+  - Secondary Olive Green: `#3F4E2C` / `#1E293B`
+  - Background: `#FFFFFF`, `#F8FAFC`, `#F5F2EB`
+
+## 🚀 Getting Started
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the landing page.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📋 Page Structure
 
-To learn more about Next.js, take a look at the following resources:
+1. **Header** - Sticky navigation with language switcher (VI/中文/EN)
+2. **Hero Section** - Main headline with image carousel (auto-play every 5s)
+3. **Why Choose Yuna** - 6 feature cards (services overview)
+4. **Industries** - 8 product categories with hover effects
+5. **Process** - 6-step workflow with numbered badges
+6. **Partners** - Client logos showcase (EZVIZ, BAOVIET, ep VINA, Hatuba)
+7. **Contact** - CTA section with Zalo & hotline buttons
+8. **Footer** - Company info, sitemap, contact details
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎯 Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- ✅ Fully responsive (Mobile, Tablet, Desktop)
+- ✅ Smooth scroll navigation
+- ✅ Image carousel with auto-play & manual controls
+- ✅ Hover effects and smooth transitions
+- ✅ SEO optimized with Vietnamese language support
+- ✅ Clean, corporate B2B design
+- ✅ Conversion-optimized CTAs
+- ✅ Accessible with ARIA labels
 
-## Deploy on Vercel
+## 📞 Contact Information
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Hotline**: 0981 551 439
+- **Zalo**: https://zalo.me/0981551439
+- **Email**: yunavietnam.info@gmail.com
+- **Address**: Số 2 CK1-7 KĐT Vạn Phúc, Phường Vạn Phúc, Quận Hà Đông, Hà Nội
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+```
+yuna/
+├── app/
+│   ├── layout.tsx         # Root layout with fonts & metadata
+│   ├── page.tsx           # Main landing page
+│   └── globals.css        # Global styles with Tailwind
+├── components/
+│   ├── Header.tsx         # Sticky header with navigation & language switcher
+│   ├── HeroSection.tsx    # Hero with auto-play carousel
+│   ├── WhyChooseSection.tsx  # 6 service features
+│   ├── IndustriesSection.tsx  # 8 product categories
+│   ├── ProcessSection.tsx     # 6-step workflow
+│   ├── PartnersSection.tsx    # Partner logos
+│   ├── ContactSection.tsx     # Contact CTA
+│   └── Footer.tsx             # Footer with sitemap
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── next.config.mjs
+```
+
+## 🛠️ Tech Stack
+
+- **Next.js 16.4.6** - React framework with App Router
+- **React 19.3.0** - UI library
+- **Tailwind CSS 4.3.3** - Utility-first CSS framework
+- **TypeScript 5** - Type safety
+- **Lucide React 0.446.0** - Modern icon library
+
+## 📝 Implementation Notes
+
+### Design Highlights
+- **Color Scheme**: Warm orange (#E67E22) for CTAs and accents, olive green (#3F4E2C) for headers
+- **Typography**: Inter and Plus Jakarta Sans with Vietnamese character support
+- **Layout**: Clean B2B corporate style with generous white space
+- **Interactions**: Smooth hover effects, transitions, and scroll behavior
+
+### Component Features
+- **Header**: Sticky positioning, mobile hamburger menu, language switcher
+- **Hero Carousel**: 5-second auto-play, manual navigation, pagination dots
+- **Service Cards**: Icon-based with gradient backgrounds and hover lift effects
+- **Industry Cards**: 8 categories including a "custom request" card with gradient
+- **Process Steps**: Numbered badges with shadow effects
+- **Contact Section**: Direct links to Zalo and phone with notification about form coming soon
+
+### Responsive Design
+- Mobile: Single column layout, stacked elements
+- Tablet: 2-column grids for most sections
+- Desktop: 3-4 column grids, full hero layout
+
+---
+
+© 2026 YUNA Việt Nam. All rights reserved.

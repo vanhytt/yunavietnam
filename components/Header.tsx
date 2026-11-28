@@ -1,123 +1,141 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useLanguage, tx } from '@/lib/i18n/context';
+import type { Lang } from '@/lib/i18n/translations';
+import LanguageTransition from './LanguageTransition';
+
+const LANGS: Lang[] = ['vi', 'zh', 'en'];
+const LANG_LABELS: Record<Lang, string> = { vi: 'VI', zh: '中文', en: 'EN' };
+
+function LangSwitcher({
+  lang,
+  setLang,
+  mobile = false,
+}: {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  mobile?: boolean;
+}) {
+  const reduceMotion = useReducedMotion();
+  const layoutId = mobile ? 'active-lang-pill-mobile' : 'active-lang-pill';
+
+  return (
+    <div className="flex items-center rounded-full border border-[#EADCCF] bg-[#F5ECE1]/60 p-1 text-[11px] font-semibold">
+      {LANGS.map((language, index) => (
+        <button
+          key={language}
+          type="button"
+          onClick={() => setLang(language)}
+          aria-pressed={lang === language}
+          className={`relative isolate rounded-lg px-3 py-1.5 transition-colors duration-150 ${lang === language ? 'text-white' : 'text-[#5C554B] hover:text-[#232E18]'} ${index > 0 ? 'border-l border-[#EADCCF]' : ''}`}
+        >
+          {lang === language && (
+            <motion.span
+              layoutId={layoutId}
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 rounded-lg bg-[#3F4E2C]"
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 380, damping: 30 }
+              }
+            />
+          )}
+          <span className="relative z-10">{LANG_LABELS[language]}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [language, setLanguage] = useState<'VI' | '中文' | 'EN'>('VI');
+  const { lang, setLang, t } = useLanguage();
+  const h = t.header;
+
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navItems = [
-    { label: 'Dịch vụ', href: '#dich-vu' },
-    { label: 'Ngành hàng', href: '#nganh-hang' },
-    { label: 'Quy trình', href: '#quy-trinh' },
-    { label: 'Đối tác', href: '#doi-tac' },
-    { label: 'Liên hệ', href: '#lien-he' },
+    { label: tx(h.nav.services,   lang), href: '#dich-vu'   },
+    { label: tx(h.nav.industries, lang), href: '#nganh-hang' },
+    { label: tx(h.nav.process,    lang), href: '#quy-trinh'  },
+    { label: tx(h.nav.partners,   lang), href: '#doi-tac'    },
+    { label: tx(h.nav.contact,    lang), href: '#lien-he'    },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm">
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center">
-            <a href="#" className="flex items-center space-x-2">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-[#E67E22] to-[#D97706]">
-                <span className="text-white font-bold text-xl">Y</span>
-              </div>
-              <span className="text-2xl font-bold text-[#3F4E2C]">YUNA</span>
-            </a>
-          </div>
+    <header className={`sticky top-0 z-50 w-full bg-[#FDF8F3]/95 backdrop-blur-md transition-all duration-300 ${scrolled ? 'shadow-[0_4px_20px_rgba(230,126,34,0.08)] border-b border-[#E67E22]/20' : 'border-b border-[#E67E22]/15'}`}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* LOGO */}
+          <a href="#" className="flex items-center shrink-0 py-1">
+            <img
+              src="/anh/logo.jpg"
+              alt="YUNA Việt Nam"
+              className="h-10 md:h-12 w-auto object-contain mix-blend-multiply"
+              onError={(e) => {
+                const img = e.currentTarget as HTMLImageElement;
+                if (!img.src.endsWith('.svg')) img.src = '/anh/logo.svg';
+              }}
+            />
+          </a>
+
+          {/* NAV */}
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-gray-700 hover:text-[#E67E22] transition-colors"
-              >
-                {item.label}
+              <a key={item.href} href={item.href}
+                className="text-[13.5px] font-medium text-[#3A472B] hover:text-[#E67E22] transition-colors duration-150 whitespace-nowrap">
+                <LanguageTransition>{item.label}</LanguageTransition>
               </a>
             ))}
-          </div>
+          </nav>
 
-          {/* Language Switcher & CTA */}
-          <div className="hidden md:flex items-center space-x-4">
-            <div className="flex items-center space-x-1 bg-gray-100 rounded-lg p-1">
-              {(['VI', '中文', 'EN'] as const).map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => setLanguage(lang)}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                    language === lang
-                      ? 'bg-white text-[#E67E22] shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  {lang}
-                </button>
-              ))}
-            </div>
-            <a
-              href="#lien-he"
-              className="px-5 py-2 text-sm font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors shadow-sm"
-            >
-              Đăng ký tư vấn
+          {/* RIGHT */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <LangSwitcher lang={lang} setLang={setLang} />
+            <a href="#lien-he"
+              className="px-4 py-2 text-[13px] font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors shadow-sm whitespace-nowrap">
+              <LanguageTransition>{tx(h.cta, lang)}</LanguageTransition>
             </a>
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {/* MOBILE BUTTON */}
+          <button onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden p-2 rounded-lg text-[#3A472B] hover:bg-[#F5ECE1]/80 transition-colors" aria-label="Toggle menu">
+            {mobileOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
-            <div className="flex flex-col space-y-3">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-[#E67E22] hover:bg-gray-50 rounded-lg transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="pt-3 border-t border-gray-100">
-                <div className="flex items-center justify-center space-x-2 mb-3">
-                  {(['VI', '中文', 'EN'] as const).map((lang) => (
-                    <button
-                      key={lang}
-                      onClick={() => setLanguage(lang)}
-                      className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors ${
-                        language === lang
-                          ? 'bg-[#E67E22] text-white'
-                          : 'bg-gray-100 text-gray-600'
-                      }`}
-                    >
-                      {lang}
-                    </button>
-                  ))}
-                </div>
-                <a
-                  href="#lien-he"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full px-5 py-3 text-center text-sm font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors"
-                >
-                  Đăng ký tư vấn
-                </a>
-              </div>
-            </div>
+      {/* MOBILE MENU */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-[#E67E22]/15 bg-[#FDF8F3] px-4 pb-5 pt-2 space-y-0.5">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2.5 text-sm font-medium text-[#3A472B] hover:text-[#E67E22] hover:bg-[#F5ECE1]/60 rounded-lg transition-colors">
+              {item.label}
+            </a>
+          ))}
+          <div className="pt-3 border-t border-[#E67E22]/15 flex items-center gap-3 mt-1">
+            <LangSwitcher lang={lang} setLang={setLang} mobile />
+            <a href="#lien-he" onClick={() => setMobileOpen(false)}
+              className="flex-1 text-center px-4 py-2 text-sm font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors">
+              <LanguageTransition>{tx(h.cta, lang)}</LanguageTransition>
+            </a>
           </div>
-        )}
-      </nav>
+        </div>
+      )}
     </header>
   );
 }
+

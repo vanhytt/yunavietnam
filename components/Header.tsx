@@ -65,6 +65,7 @@ export default function Header() {
   }, []);
 
   const navItems = [
+    { label: tx(h.nav.about, lang), href: '#about' },
     { label: tx(h.nav.services,   lang), href: '#dich-vu'   },
     { label: tx(h.nav.industries, lang), href: '#nganh-hang' },
     { label: tx(h.nav.process,    lang), href: '#quy-trinh'  },
@@ -91,10 +92,10 @@ export default function Header() {
           </a>
 
           {/* NAV */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          <nav className="hidden md:flex items-center gap-2 lg:gap-6">
             {navItems.map((item) => (
               <a key={item.href} href={item.href}
-                className="text-[13.5px] font-medium text-[#3A472B] hover:text-[#E67E22] transition-colors duration-150 whitespace-nowrap">
+                className="whitespace-nowrap text-xs font-medium text-[#3A472B] transition-colors duration-150 hover:text-[#E67E22] lg:text-[13.5px]">
                 <LanguageTransition>{item.label}</LanguageTransition>
               </a>
             ))}

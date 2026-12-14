@@ -4,6 +4,7 @@ export const translations = {
   // ─── HEADER ───────────────────────────────────────────────
   header: {
     nav: {
+      about:      { vi: 'Giới thiệu', zh: '关于我们', en: 'About' },
       services:   { vi: 'Dịch vụ',   zh: '服务项目', en: 'Services'   },
       industries: { vi: 'Ngành hàng', zh: '供应品类', en: 'Industries' },
       process:    { vi: 'Quy trình',  zh: '合作流程', en: 'Process'    },
@@ -11,6 +12,38 @@ export const translations = {
       contact:    { vi: 'Liên hệ',    zh: '联系我们', en: 'Contact'    },
     },
     cta: { vi: 'Đăng ký tư vấn', zh: '立即咨询', en: 'Get Consultation' },
+  },
+
+  about: {
+    eyebrow: {
+      vi: 'VỀ YUNA VIỆT NAM',
+      zh: '关于 YUNA 越南',
+      en: 'ABOUT YUNA VIETNAM',
+    },
+    title: {
+      vi: 'Đối tác chiến lược kết nối nguồn hàng & sản xuất Trung – Việt',
+      zh: '连接中越源头供应链与生产制造的战略合作伙伴',
+      en: 'Your Strategic Partner for China–Vietnam Sourcing & Manufacturing',
+    },
+    description: {
+      vi: 'Chính thức thành lập từ tháng 9/2024, Công ty TNHH YUNA Việt Nam hoạt động chuyên sâu trong lĩnh vực tìm nguồn hàng tận gốc tại xưởng, gia công OEM/ODM theo yêu cầu, hỗ trợ thanh toán quốc tế và vận chuyển chính ngạch từ Trung Quốc về Việt Nam. Với đội ngũ am hiểu thị trường bản địa và mạng lưới nhà máy trực tiếp, YUNA đồng hành cùng khách sỉ, doanh nghiệp và các dự án lớn tối ưu chi phí, kiểm soát chất lượng chặt chẽ và rút ngắn thời gian đưa sản phẩm ra thị trường.',
+      zh: 'YUNA 越南正式成立于 2024 年 9 月，深耕中国工厂源头找货、OEM/ODM 定制生产、跨境支付及中越正规清关物流领域。凭借本土化专业团队与一手工厂资源，YUNA 致力于为批发商、企业及大型项目优化采购成本、严控产品质量并缩短产品上市周期。',
+      en: 'Officially established in September 2024, YUNA Vietnam operates in direct factory sourcing, custom OEM/ODM manufacturing, cross-border payment support, and official China–Vietnam logistics. Backed by an experienced local team and direct factory network, we help wholesalers, enterprises, and major projects optimize costs, ensure strict quality control, and accelerate time-to-market.',
+    },
+    highlights: [
+      {
+        value: { vi: 'Tháng 9/2024', zh: '2024年9月', en: 'Sep 2024' },
+        description: { vi: 'Chính thức thành lập & vận hành', zh: '正式成立并投入运营', en: 'Officially Established' },
+      },
+      {
+        value: { vi: 'Giá tại xưởng', zh: '工厂直供价', en: 'Factory Direct' },
+        description: { vi: 'Làm việc trực tiếp không qua trung gian', zh: '直接对接厂家，减少中间环节', en: 'Zero middleman markup' },
+      },
+      {
+        value: { vi: 'Trọn gói A–Z', zh: '全流程一站式', en: 'End-to-End' },
+        description: { vi: 'Tìm nguồn, OEM/ODM đến thông quan', zh: '从找货、定制到清关交付', en: 'From sourcing to customs clearance' },
+      },
+    ],
   },
 
 

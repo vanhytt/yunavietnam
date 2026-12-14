@@ -63,6 +63,13 @@ export default function Footer() {
                 <MessageCircle className="w-4 h-4 mr-2" />
                 Chat Zalo
               </a>
+              <a href="https://www.facebook.com/yunavietnamfanpage/" target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#1877F2] rounded-lg hover:bg-[#166FE5] transition-all">
+                <svg className="w-4 h-4 mr-2 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.1h-3v3.2h3V21h3.9z" />
+                </svg>
+                Facebook
+              </a>
               <div className="text-sm text-[#A8A095]">
                 <p className="font-semibold text-white mb-1"><LanguageTransition>{tx(f.hotline, lang)}</LanguageTransition></p>
                 <a href="tel:0981551439" className="text-[#E67E22] hover:text-[#D97706] font-bold text-lg">0981 551 439</a>

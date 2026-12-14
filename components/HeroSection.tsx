@@ -47,9 +47,19 @@ export default function HeroSection() {
 
           {/* Description */}
           <MotionReveal delay={200}>
-            <div className="mt-6 max-w-2xl mx-auto space-y-2">
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed"><LanguageTransition className="block">{tx(h.desc1, lang)}</LanguageTransition></p>
-              <p className="text-[15px] sm:text-base text-white/80 leading-relaxed"><LanguageTransition className="block">{tx(h.desc2, lang)}</LanguageTransition></p>
+            <p className="mt-6 max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+              <LanguageTransition className="block">{tx(h.description, lang)}</LanguageTransition>
+            </p>
+          </MotionReveal>
+
+          {/* Company stats */}
+          <MotionReveal delay={250}>
+            <div className="mt-7 grid w-full max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+              {h.stats.map((stat) => (
+                <div key={stat.en} className="flex min-h-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center text-xs sm:text-sm text-white/85">
+                  <LanguageTransition>{tx(stat, lang)}</LanguageTransition>
+                </div>
+              ))}
             </div>
           </MotionReveal>
 

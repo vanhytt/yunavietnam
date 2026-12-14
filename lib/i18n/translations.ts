@@ -21,8 +21,7 @@ export const translations = {
     h1Line1:      { vi: 'Thu mua & cung ứng', zh: '中国源头直采与', en: 'Direct Sourcing &' },
     h1Line2:      { vi: 'hàng hóa từ ', zh: '全链路', en: 'Supply Chain from ' },
     h1Accent:     { vi: 'Trung Quốc.', zh: '供应链服务。', en: 'China.' },
-    desc1:        { vi: 'Một đầu mối • Đa ngành hàng • Trọn chuỗi cung ứng', zh: '单一窗口 • 全品类覆盖 • 端到端供应链', en: 'One Point of Contact • Multi-Industry • End-to-End Supply Chain' },
-    desc2:        { vi: 'Nguồn tận gốc, giá tại xưởng. Yuna đồng hành từ tìm nguồn, đặt hàng, kiểm hàng đến vận chuyển, thông quan và giao hàng về kho tại Việt Nam.', zh: '源头工厂直供，省去中间环节。Yuna 全程负责寻源、下单、质检、跨境物流、清关及越南本地仓配送。', en: 'Factory-direct pricing — Yuna handles sourcing, ordering, QC inspection, freight, customs clearance, and warehouse delivery in Vietnam.' },
+    description:  { vi: 'Thành lập năm 2024, YUNA Việt Nam là đơn vị chuyên cung cấp giải pháp trọn gói về tìm nguồn hàng tận gốc, sản xuất OEM/ODM và vận chuyển chính ngạch từ Trung Quốc cho khách sỉ, doanh nghiệp và dự án.', zh: 'YUNA 越南成立于 2024 年，是一家专注于为批发商、企业及项目提供中国源头找货、OEM/ODM 定制生产及正规跨境物流清关一站式服务的专业机构。', en: 'Founded in 2024, YUNA Vietnam specializes in end-to-end China sourcing, OEM/ODM manufacturing, and official cross-border logistics solutions for wholesalers, businesses, and projects.' },
     ctaPrimary:   { vi: 'Đăng ký nhận báo giá', zh: '获取工厂报价', en: 'Request a Quote' },
     ctaSecondary: { vi: 'Gọi ngay', zh: '立即致电', en: 'Call Now' },
     microcopy:    { vi: 'Tư vấn & báo giá miễn phí trong 30 phút • Không qua trung gian', zh: '30分钟内免费咨询与报价 • 无中间商差价', en: 'Free consultation & quote within 30 mins • Zero middlemen' },
@@ -32,6 +31,7 @@ export const translations = {
       { vi: 'Thăm nhà máy IFE (快意电梯)', zh: '实地考察快意电梯 (IFE) 工厂', en: 'Factory visit at IFE Elevators (快意电梯)' },
     ],
     stats: [
+      { vi: 'Thành lập 2024', zh: '成立于 2024', en: 'Est. 2024' },
       { vi: '500+ Đơn hoàn thành', zh: '500+ 已完成订单', en: '500+ Completed Orders' },
       { vi: '8 Ngành hàng', zh: '8 大核心品类', en: '8 Key Industries' },
       { vi: '100% Kiểm hàng trước xuất', zh: '100% 出货前质检', en: '100% Pre-shipment QC' },

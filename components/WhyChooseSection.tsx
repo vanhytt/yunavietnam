@@ -19,7 +19,7 @@ export default function WhyChooseSection() {
   const w = t.whyChoose;
 
   return (
-    <section id="dich-vu" className="bg-[#FDF8F3] py-20 md:py-24">
+    <section id="gia-tri-cot-loi" className="bg-[#FDF8F3] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="mb-12 text-center md:mb-14">

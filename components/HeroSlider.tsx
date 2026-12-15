@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage, tx } from '@/lib/i18n/context';
 
-const SLIDE_SRCS = ['/anh/yuna1.jpg', '/anh/yuna2.jpg', '/anh/yuna3.jpg'];
+const DIRECTOR_SLIDE_SRC = '/anh/anhgiamdoc.jpg';
+const SLIDE_SRCS = [DIRECTOR_SLIDE_SRC, '/anh/yuna1.jpg', '/anh/yuna2.jpg', '/anh/yuna3.jpg'];
 
 export default function HeroSlider() {
   const { lang, t } = useLanguage();
@@ -24,15 +25,16 @@ export default function HeroSlider() {
     <div className="w-full h-[420px] sm:h-[480px] md:h-[530px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl relative select-none bg-black/40">
       {SLIDE_SRCS.map((src, index) => {
         const isActive = index === current;
+        const isDirectorSlide = src === DIRECTOR_SLIDE_SRC;
         const caption = tx(slides[index], lang);
         return (
           <div
             key={src}
             className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
           >
-            <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 brightness-75 select-none pointer-events-none" />
+            <img src={src} alt="" aria-hidden="true" className={`absolute inset-0 w-full h-full object-cover blur-xl scale-110 brightness-75 select-none pointer-events-none ${isDirectorSlide ? 'object-top' : ''}`} />
             <div className="relative z-10 w-full h-full flex items-center justify-center">
-              <img src={src} alt={caption} className="w-full h-full object-contain select-none" />
+              <img src={src} alt={caption} className={`w-full h-full object-contain select-none ${isDirectorSlide ? 'object-top' : ''}`} />
             </div>
             <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
             <div className="absolute bottom-5 left-6 sm:bottom-7 sm:left-8 z-30 max-w-[70%] sm:max-w-[75%]">

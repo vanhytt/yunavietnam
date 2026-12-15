@@ -5,9 +5,10 @@ export const translations = {
   header: {
     nav: {
       about:      { vi: 'Giới thiệu', zh: '关于我们', en: 'About' },
-      services:   { vi: 'Dịch vụ',   zh: '服务项目', en: 'Services'   },
       industries: { vi: 'Lĩnh vực', zh: '业务领域', en: 'Business Areas' },
       process:    { vi: 'Kết nối Việt – Trung', zh: '中越贸易', en: 'VN–CN Trade' },
+      services:   { vi: 'Dịch vụ',   zh: '服务项目', en: 'Services'   },
+      products:   { vi: 'Sản phẩm', zh: '产品', en: 'Products' },
       partners:   { vi: 'Đối tác',    zh: '合作伙伴', en: 'Partners'   },
       contact:    { vi: 'Liên hệ',    zh: '联系我们', en: 'Contact'    },
     },
@@ -171,6 +172,7 @@ export const translations = {
     ctaSecondary: { vi: 'Gọi ngay', zh: '立即致电', en: 'Call Now' },
     microcopy:    { vi: 'Tư vấn & báo giá miễn phí trong 30 phút • Không qua trung gian', zh: '30分钟内免费咨询与报价 • 无中间商差价', en: 'Free consultation & quote within 30 mins • Zero middlemen' },
     slides: [
+      { vi: 'Giám đốc Công ty TNHH Thương mại YUNA Việt Nam', zh: 'YUNA 越南贸易有限公司总经理', en: 'Director of YUNA Vietnam Trading Co., Ltd.' },
       { vi: 'Làm việc cùng đối tác SOSTRON (世窗智能)', zh: '与合作伙伴世窗智能 (SOSTRON) 洽谈合作', en: 'Working with partner SOSTRON (世窗智能)' },
       { vi: 'Cùng đối tác tại văn phòng Yuna', zh: '与合作伙伴在 Yuna 办公室合影', en: "With partners at Yuna's office" },
       { vi: 'Thăm nhà máy IFE (快意电梯)', zh: '实地考察快意电梯 (IFE) 工厂', en: 'Factory visit at IFE Elevators (快意电梯)' },
@@ -813,8 +815,8 @@ export const translations = {
     support: [
       { vi: 'Dịch vụ', zh: '服务项目', en: 'Services', href: '#dich-vu' },
       { vi: 'Kết nối Việt – Trung', zh: '中越贸易', en: 'VN–CN Trade', href: '#process' },
-      { vi: 'Đối tác', zh: '合作伙伴', en: 'Partners', href: '#doi-tac' },
-      { vi: 'Đăng ký tư vấn', zh: '立即咨询', en: 'Get Consultation', href: '#lien-he' },
+      { vi: 'Đối tác', zh: '合作伙伴', en: 'Partners', href: '#partners' },
+      { vi: 'Đăng ký tư vấn', zh: '立即咨询', en: 'Get Consultation', href: '#contact' },
     ],
   },
 

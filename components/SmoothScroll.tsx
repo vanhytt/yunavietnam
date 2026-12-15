@@ -16,8 +16,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       touchMultiplier: 1.5,
       infinite: false,
     });
+    const scrollOffset = 80;
 
-    // Handle anchor links with smooth scroll offset for sticky header
+    // Handle anchor links with the same offset as scroll-mt-20.
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash) {
@@ -25,8 +26,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         if (target) {
           // Wait for DOM update
           setTimeout(() => {
-            const headerHeight = 64; // Approximate header height
-            const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
             lenisRef.current?.scrollTo(targetPosition, { immediate: true });
           }, 100);
         }
@@ -51,8 +51,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           const targetElement = document.querySelector(hash);
           if (targetElement) {
             e.preventDefault();
-            const headerHeight = 64;
-            const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - scrollOffset;
             lenisRef.current?.scrollTo(targetPosition, { duration: 1.2 });
             // Update URL without triggering full page reload
             history.pushState(null, '', hash);

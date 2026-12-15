@@ -25,7 +25,7 @@ export default function PartnersSection() {
   const p = t.partners;
 
   return (
-    <section id="doi-tac" className="bg-white py-20 md:py-28">
+    <section id="partners" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
           <MotionReveal className="md:col-span-5">

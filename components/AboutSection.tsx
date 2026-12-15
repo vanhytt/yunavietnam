@@ -9,7 +9,7 @@ export default function AboutSection() {
   const about = t.about;
 
   return (
-    <section id="about" className="scroll-mt-16 bg-[#FFFDFB] py-20 md:py-28">
+    <section id="about" className="scroll-mt-20 bg-[#FFFDFB] py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-y-8 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-x-12 lg:gap-x-20">
           <MotionReveal>

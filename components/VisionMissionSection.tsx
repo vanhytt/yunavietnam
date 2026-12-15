@@ -11,7 +11,7 @@ export default function VisionMissionSection() {
   return (
     <section
       id="vision-mission"
-      className="scroll-mt-16 bg-[#FDF8F3] py-20 md:py-28"
+      className="scroll-mt-20 bg-[#FDF8F3] py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>

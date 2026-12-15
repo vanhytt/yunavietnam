@@ -12,7 +12,7 @@ export default function ProcessSection() {
   const trade = t.process;
 
   return (
-    <section id="process" className="relative overflow-hidden bg-[#1C261B] py-20 text-[#FDF8F3] md:py-28">
+    <section id="process" className="scroll-mt-20 relative overflow-hidden bg-[#1C261B] py-20 text-[#FDF8F3] md:py-28">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(230,126,34,0.10),transparent_38%)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-8 border-b border-white/10 pb-10 md:grid-cols-12 md:gap-10 md:pb-12">
@@ -100,7 +100,7 @@ export default function ProcessSection() {
                 </ul>
 
                 <a
-                  href="#lien-he"
+                  href="#contact"
                   className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E67E22] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D97706] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E67E22]"
                 >
                   <LanguageTransition>{tx(trade.cta, lang)}</LanguageTransition>

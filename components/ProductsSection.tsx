@@ -22,11 +22,11 @@ export default function ProductsSection() {
       productName: tx(product.name, lang),
       ...(product.model ? { model: product.model } : {}),
     });
-    document.getElementById('lien-he')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [lang]);
 
   return (
-    <section id="products" className="bg-[#F9EFE6] py-20 md:py-28">
+    <section id="san-pham" className="scroll-mt-20 bg-[#F9EFE6] py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="mx-auto mb-12 max-w-4xl text-center md:mb-14">

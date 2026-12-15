@@ -26,7 +26,7 @@ export default function EcommerceSection() {
   const commerce = t.ecommerce;
 
   return (
-    <section id="ecommerce" className="bg-white py-20 md:py-28">
+    <section id="dich-vu" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="mx-auto mb-12 max-w-4xl text-center md:mb-14">
@@ -87,7 +87,7 @@ export default function EcommerceSection() {
               </ul>
 
               <a
-                href="#lien-he"
+                href="#contact"
                 className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E67E22] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D97706] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E67E22]"
               >
                 <LanguageTransition>{tx(commerce.cta, lang)}</LanguageTransition>

@@ -67,7 +67,7 @@ export default function HeroSection() {
           <MotionReveal delay={300}>
             <div className="mt-8 flex flex-col items-center gap-3">
               <div className="flex flex-wrap items-center justify-center gap-4">
-                <a href="#lien-he" className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#E67E22] hover:bg-[#D97706] text-white text-[15px] font-bold rounded-xl transition-all shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                <a href="#contact" className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#E67E22] hover:bg-[#D97706] text-white text-[15px] font-bold rounded-xl transition-all shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
                   <LanguageTransition>{tx(h.ctaPrimary, lang)}</LanguageTransition>
                   <ArrowRight className="w-4 h-4" />
                 </a>

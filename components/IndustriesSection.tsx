@@ -15,7 +15,7 @@ export default function IndustriesSection() {
   return (
     <section
       id="industries"
-      className="border-y border-[#EADCCF]/70 bg-[#F9EFE6] py-20 md:py-24"
+      className="scroll-mt-20 border-y border-[#EADCCF]/70 bg-[#F9EFE6] py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
@@ -44,7 +44,7 @@ export default function IndustriesSection() {
               return (
                 <motion.a
                   key={item.number}
-                  href="#lien-he"
+                  href="#contact"
                   aria-label={`${tx(item.title, lang)}: ${tx(item.ctaText, lang)}`}
                   className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-[#FFFDFB] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E67E22]/45 hover:shadow-xl hover:shadow-[#E67E22]/10 sm:p-8"
                   variants={{

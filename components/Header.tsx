@@ -66,11 +66,12 @@ export default function Header() {
 
   const navItems = [
     { label: tx(h.nav.about, lang), href: '#about' },
-    { label: tx(h.nav.services,   lang), href: '#dich-vu'   },
     { label: tx(h.nav.industries, lang), href: '#industries' },
-    { label: tx(h.nav.process,    lang), href: '#process'    },
-    { label: tx(h.nav.partners,   lang), href: '#doi-tac'    },
-    { label: tx(h.nav.contact,    lang), href: '#lien-he'    },
+    { label: tx(h.nav.process, lang), href: '#process' },
+    { label: tx(h.nav.services, lang), href: '#dich-vu' },
+    { label: tx(h.nav.products, lang), href: '#san-pham' },
+    { label: tx(h.nav.partners, lang), href: '#partners' },
+    { label: tx(h.nav.contact, lang), href: '#contact' },
   ];
 
   return (
@@ -104,7 +105,7 @@ export default function Header() {
           {/* RIGHT */}
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <LangSwitcher lang={lang} setLang={setLang} />
-            <a href="#lien-he"
+            <a href="#contact"
               className="px-4 py-2 text-[13px] font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors shadow-sm whitespace-nowrap">
               <LanguageTransition>{tx(h.cta, lang)}</LanguageTransition>
             </a>
@@ -129,7 +130,7 @@ export default function Header() {
           ))}
           <div className="pt-3 border-t border-[#E67E22]/15 flex items-center gap-3 mt-1">
             <LangSwitcher lang={lang} setLang={setLang} mobile />
-            <a href="#lien-he" onClick={() => setMobileOpen(false)}
+            <a href="#contact" onClick={() => setMobileOpen(false)}
               className="flex-1 text-center px-4 py-2 text-sm font-semibold text-white bg-[#E67E22] rounded-lg hover:bg-[#D97706] transition-colors">
               <LanguageTransition>{tx(h.cta, lang)}</LanguageTransition>
             </a>

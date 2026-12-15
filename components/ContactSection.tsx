@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, MessageCircle, Phone, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage, tx } from '@/lib/i18n/context';
+import { PRODUCT_QUOTE_EVENT, type ProductQuoteRequest } from '@/lib/product-quote';
 import MotionReveal from './MotionReveal';
 import LanguageTransition from './LanguageTransition';
 
@@ -22,6 +23,22 @@ export default function ContactSection() {
     quantity: '',
     note: '',
   });
+
+  useEffect(() => {
+    const handleProductQuote = (event: Event) => {
+      const { productName, model } = (event as CustomEvent<ProductQuoteRequest>).detail;
+      const productReference = model ? `${productName} (${model})` : productName;
+      setFormState('idle');
+      setFormData((current) => ({
+        ...current,
+        product: productReference,
+        note: tx(t.products.productQuoteNote, lang).replace('{product}', productReference),
+      }));
+    };
+
+    window.addEventListener(PRODUCT_QUOTE_EVENT, handleProductQuote);
+    return () => window.removeEventListener(PRODUCT_QUOTE_EVENT, handleProductQuote);
+  }, [lang, t.products.productQuoteNote]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

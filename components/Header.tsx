@@ -67,8 +67,8 @@ export default function Header() {
   const navItems = [
     { label: tx(h.nav.about, lang), href: '#about' },
     { label: tx(h.nav.services,   lang), href: '#dich-vu'   },
-    { label: tx(h.nav.industries, lang), href: '#nganh-hang' },
-    { label: tx(h.nav.process,    lang), href: '#quy-trinh'  },
+    { label: tx(h.nav.industries, lang), href: '#industries' },
+    { label: tx(h.nav.process,    lang), href: '#process'    },
     { label: tx(h.nav.partners,   lang), href: '#doi-tac'    },
     { label: tx(h.nav.contact,    lang), href: '#lien-he'    },
   ];

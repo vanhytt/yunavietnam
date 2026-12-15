@@ -1,59 +1,49 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Factory, Wrench, CreditCard, Truck, ShieldCheck, Users } from 'lucide-react';
+import { BadgeCheck, Network, Gauge, Lightbulb, Sprout, type LucideIcon } from 'lucide-react';
 import { useLanguage, tx } from '@/lib/i18n/context';
 import MotionReveal from './MotionReveal';
 import LanguageTransition from './LanguageTransition';
 
-const ICONS = [Factory, Wrench, CreditCard, Truck, ShieldCheck, Users];
+const VALUE_ICONS: LucideIcon[] = [BadgeCheck, Network, Gauge, Lightbulb, Sprout];
 
 export default function WhyChooseSection() {
   const { lang, t } = useLanguage();
-  const w = t.whyChoose;
-  const features = w.features.map((f, i) => ({
-    icon: ICONS[i],
-    title: tx(f.title, lang),
-    description: tx(f.desc, lang),
+  const values = t.whyChoose.features.map((feature, index) => ({
+    ...feature,
+    icon: VALUE_ICONS[index],
+    title: tx(feature.title, lang),
+    description: tx(feature.description, lang),
   }));
+  const w = t.whyChoose;
 
   return (
-    <section id="dich-vu" className="py-20 md:py-24 bg-[#FDF8F3]">
+    <section id="dich-vu" className="bg-[#FDF8F3] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <MotionReveal>
-          <div className="text-center mb-14 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E67E22]/10 border border-[#E67E22]/20 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E67E22] animate-pulse" />
-              <span className="text-[#E67E22] text-xs font-bold tracking-widest uppercase"><LanguageTransition>{tx(w.eyebrow, lang)}</LanguageTransition></span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#232E18] mb-4"><LanguageTransition>{tx(w.title, lang)}</LanguageTransition></h2>
-            <p className="text-base md:text-lg text-[#5C554B] max-w-2xl mx-auto leading-relaxed"><LanguageTransition className="block">{tx(w.subtitle, lang)}</LanguageTransition></p>
+          <div className="mb-12 text-center md:mb-14">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#E67E22]">
+              <LanguageTransition>{tx(w.eyebrow, lang)}</LanguageTransition>
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-[#232E18] sm:text-4xl lg:text-5xl">
+              <LanguageTransition>{tx(w.title, lang)}</LanguageTransition>
+            </h2>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#5C554B] md:text-lg">
+              <LanguageTransition className="block">{tx(w.subtitle, lang)}</LanguageTransition>
+            </p>
           </div>
         </MotionReveal>
 
-        {/* Bento Grid */}
         <MotionReveal stagger>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 md:gap-6">
-            {features.slice(0, 2).map((feature, index) => (
-              <FeatureCard key={index} feature={feature} number={index + 1} className={index === 0 ? 'lg:col-span-7' : 'lg:col-span-5'} />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5">
+            {values.map((value, index) => (
+              <ValueCard
+                key={value.number}
+                value={value}
+                className={index < 2 ? 'md:col-span-3' : 'md:col-span-2'}
+              />
             ))}
-            {features.slice(2, 5).map((feature, index) => (
-              <FeatureCard key={index + 2} feature={feature} number={index + 3} className="lg:col-span-4" />
-            ))}
-            {/* Full-width dark card */}
-            <div className="group relative bg-[#3F4E2C] border border-[#3F4E2C] rounded-2xl p-7 md:p-8 shadow-lg hover:shadow-2xl hover:shadow-[#3F4E2C]/25 hover:-translate-y-1 transition-all duration-300 lg:col-span-12">
-              <div className="flex flex-col md:flex-row md:items-center gap-6">
-                <div className="absolute top-6 right-6 text-white/15 text-5xl font-black leading-none">06</div>
-                <div className="relative w-14 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-all duration-300">
-                  <Users className="w-6 h-6 text-white" strokeWidth={2} />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-2 leading-snug"><LanguageTransition>{features[5].title}</LanguageTransition></h3>
-                  <p className="text-white/85 leading-relaxed"><LanguageTransition className="block">{features[5].description}</LanguageTransition></p>
-                </div>
-              </div>
-            </div>
           </div>
         </MotionReveal>
       </div>
@@ -61,22 +51,47 @@ export default function WhyChooseSection() {
   );
 }
 
-function FeatureCard({ feature, number, className = '' }: { feature: { icon: typeof Factory; title: string; description: string }; number: number; className?: string }) {
+function ValueCard({
+  value,
+  className = '',
+}: {
+  value: {
+    number: string;
+    title: string;
+    description: string;
+    icon: LucideIcon | undefined;
+  };
+  className?: string;
+}) {
+  const Icon = value.icon;
+
+  if (!Icon) {
+    throw new Error(`Missing core value icon for item ${value.number}`);
+  }
+
   return (
-    <motion.div 
-      className={`group relative bg-[#FFFDFB] border border-[#EADCCF] rounded-2xl p-7 md:p-8 shadow-sm hover:shadow-xl hover:shadow-[#E67E22]/10 hover:border-[#E67E22]/45 hover:-translate-y-1 transition-all duration-300 ${className}`}
+    <motion.article
+      className={`group relative min-h-[208px] overflow-hidden rounded-2xl border border-stone-200/70 bg-[#FFFDFB] p-6 transition-colors duration-300 hover:border-[#E67E22]/40 sm:p-8 ${className}`}
       variants={{
         hidden: { opacity: 0, y: 24 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }
+        visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
       }}
     >
-      <div className="absolute top-6 right-6 text-[#3F4E2C]/12 group-hover:text-[#E67E22]/20 text-5xl font-black leading-none transition-colors">0{number}</div>
-      <div className="relative w-14 h-14 rounded-xl bg-[#E67E22]/10 border border-[#E67E22]/20 flex items-center justify-center mb-5 group-hover:bg-[#E67E22] transition-all duration-300">
-        <feature.icon className="w-6 h-6 text-[#E67E22] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
+      <span
+        aria-hidden="true"
+        className="absolute right-6 top-5 text-5xl font-black leading-none tracking-tight text-[#3F4E2C]/10 transition-colors duration-300 group-hover:text-[#E67E22]/20 sm:right-8 sm:top-6 sm:text-6xl"
+      >
+        {value.number}
+      </span>
+      <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#E67E22]/20 bg-[#E67E22]/10 text-[#E67E22]">
+        <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
       </div>
-      <h3 className="text-lg md:text-xl font-bold text-[#232E18] mb-3 leading-snug"><LanguageTransition>{feature.title}</LanguageTransition></h3>
-      <p className="text-[#5C554B] leading-relaxed"><LanguageTransition className="block">{feature.description}</LanguageTransition></p>
-    </motion.div>
+      <h3 className="mt-7 text-lg font-bold leading-snug tracking-wide text-[#232E18] sm:text-xl">
+        <LanguageTransition>{value.title}</LanguageTransition>
+      </h3>
+      <p className="mt-2 max-w-[42ch] text-sm leading-6 text-[#5C554B] sm:text-base sm:leading-7">
+        <LanguageTransition className="block">{value.description}</LanguageTransition>
+      </p>
+    </motion.article>
   );
 }
-

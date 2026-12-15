@@ -6,8 +6,8 @@ export const translations = {
     nav: {
       about:      { vi: 'Giới thiệu', zh: '关于我们', en: 'About' },
       services:   { vi: 'Dịch vụ',   zh: '服务项目', en: 'Services'   },
-      industries: { vi: 'Ngành hàng', zh: '供应品类', en: 'Industries' },
-      process:    { vi: 'Quy trình',  zh: '合作流程', en: 'Process'    },
+      industries: { vi: 'Lĩnh vực', zh: '业务领域', en: 'Business Areas' },
+      process:    { vi: 'Kết nối Việt – Trung', zh: '中越贸易', en: 'VN–CN Trade' },
       partners:   { vi: 'Đối tác',    zh: '合作伙伴', en: 'Partners'   },
       contact:    { vi: 'Liên hệ',    zh: '联系我们', en: 'Contact'    },
     },
@@ -16,37 +16,149 @@ export const translations = {
 
   about: {
     eyebrow: {
-      vi: 'VỀ YUNA VIỆT NAM',
-      zh: '关于 YUNA 越南',
-      en: 'ABOUT YUNA VIETNAM',
+      vi: 'GIỚI THIỆU CÔNG TY',
+      zh: '公司介绍',
+      en: 'COMPANY INTRODUCTION',
     },
     title: {
-      vi: 'Đối tác chiến lược kết nối nguồn hàng & sản xuất Trung – Việt',
-      zh: '连接中越源头供应链与生产制造的战略合作伙伴',
-      en: 'Your Strategic Partner for China–Vietnam Sourcing & Manufacturing',
+      vi: 'CÔNG TY TNHH THƯƠNG MẠI YUNA VIỆT NAM',
+      zh: '越南 YUNA 商贸责任有限公司',
+      en: 'YUNA Vietnam Trading and Commerce Co., Ltd.',
     },
-    description: {
-      vi: 'Chính thức thành lập từ tháng 9/2024, Công ty TNHH YUNA Việt Nam hoạt động chuyên sâu trong lĩnh vực tìm nguồn hàng tận gốc tại xưởng, gia công OEM/ODM theo yêu cầu, hỗ trợ thanh toán quốc tế và vận chuyển chính ngạch từ Trung Quốc về Việt Nam. Với đội ngũ am hiểu thị trường bản địa và mạng lưới nhà máy trực tiếp, YUNA đồng hành cùng khách sỉ, doanh nghiệp và các dự án lớn tối ưu chi phí, kiểm soát chất lượng chặt chẽ và rút ngắn thời gian đưa sản phẩm ra thị trường.',
-      zh: 'YUNA 越南正式成立于 2024 年 9 月，深耕中国工厂源头找货、OEM/ODM 定制生产、跨境支付及中越正规清关物流领域。凭借本土化专业团队与一手工厂资源，YUNA 致力于为批发商、企业及大型项目优化采购成本、严控产品质量并缩短产品上市周期。',
-      en: 'Officially established in September 2024, YUNA Vietnam operates in direct factory sourcing, custom OEM/ODM manufacturing, cross-border payment support, and official China–Vietnam logistics. Backed by an experienced local team and direct factory network, we help wholesalers, enterprises, and major projects optimize costs, ensure strict quality control, and accelerate time-to-market.',
+    founded: {
+      vi: 'Thành lập từ tháng 9/2024',
+      zh: '自2024年9月成立',
+      en: 'Established since September 2024',
     },
-    highlights: [
+    intro1: {
+      vi: 'Công ty TNHH Thương mại YUNA Việt Nam là doanh nghiệp hoạt động trong lĩnh vực thương mại, xuất nhập khẩu, thương mại điện tử và kết nối đầu tư đa ngành. Được thành lập với định hướng trở thành cầu nối giữa doanh nghiệp Việt Nam và thị trường quốc tế, đặc biệt là thị trường Trung Quốc, YUNA Việt Nam tập trung vào việc kết nối nguồn hàng, phát triển chuỗi cung ứng, mở rộng thị trường phân phối và thúc đẩy các cơ hội hợp tác đầu tư.',
+      zh: '越南 YUNA 商贸责任有限公司是一家从事商贸、进出口、电子商务及多行业投资对接的企业。公司秉承成为越南企业与国际市场，特别是中国市场之间桥梁的经营定位，YUNA 越南专注于对接货源、发展供应链、拓展分销市场，并推动投资合作机会。',
+      en: 'YUNA Vietnam Trading and Commerce Co., Ltd. is a company operating in trade, import and export, e-commerce, and multi-sector investment connection. Established with the goal of becoming a bridge between Vietnamese enterprises and international markets, particularly the Chinese market, YUNA Vietnam focuses on sourcing connections, supply chain development, distribution market expansion, and the promotion of investment cooperation opportunities.',
+    },
+    intro2: {
+      vi: 'Với tư duy kinh doanh linh hoạt, khả năng kết nối đối tác và định hướng phát triển dài hạn, YUNA Việt Nam không ngừng tìm kiếm những cơ hội hợp tác mới, đồng hành cùng doanh nghiệp trong quá trình tiếp cận nguồn lực, tối ưu hoạt động kinh doanh và mở rộng quy mô thị trường.',
+      zh: '凭借灵活的经营思维、强大的合作伙伴对接能力和长远发展定位，YUNA 越南持续寻找新的合作机会，携手企业获取资源、优化经营活动并扩大市场规模。',
+      en: 'With flexible business thinking, strong partner connection capabilities, and a long-term development orientation, YUNA Vietnam continues to seek new cooperation opportunities, supporting businesses as they access resources, optimize operations, and expand market scale.',
+    },
+    pillarsHeading: {
+      vi: 'Hiện nay, YUNA Việt Nam tập trung phát triển hệ sinh thái kinh doanh trên bốn lĩnh vực trọng tâm:',
+      zh: '目前，YUNA 越南正围绕以下四大核心领域发展业务生态：',
+      en: 'YUNA Vietnam currently focuses on developing its business ecosystem across four core areas:',
+    },
+    pillars: [
       {
-        value: { vi: 'Tháng 9/2024', zh: '2024年9月', en: 'Sep 2024' },
-        description: { vi: 'Chính thức thành lập & vận hành', zh: '正式成立并投入运营', en: 'Officially Established' },
+        number: '01',
+        title: { vi: 'Kết nối nguồn hàng và chuỗi cung ứng Việt – Trung', zh: '对接越中货源与供应链', en: 'Vietnam-China Sourcing and Supply Chain Connections' },
+        description: { vi: 'Hỗ trợ doanh nghiệp Việt Nam tìm kiếm nhà máy, nhà cung cấp, nguồn hàng hóa và đối tác sản xuất tại Trung Quốc.', zh: '协助越南企业在中国寻找工厂、供应商、货源及生产合作伙伴。', en: 'Supporting Vietnamese businesses in finding factories, suppliers, goods sources, and manufacturing partners in China.' },
       },
       {
-        value: { vi: 'Giá tại xưởng', zh: '工厂直供价', en: 'Factory Direct' },
-        description: { vi: 'Làm việc trực tiếp không qua trung gian', zh: '直接对接厂家，减少中间环节', en: 'Zero middleman markup' },
+        number: '02',
+        title: { vi: 'Thương mại điện tử và phân phối', zh: '电子商务与分销', en: 'E-Commerce and Distribution' },
+        description: { vi: 'Xây dựng, vận hành và phát triển hệ thống kinh doanh trên các nền tảng TikTok, Shopee, Facebook và các kênh thương mại điện tử khác.', zh: '在 TikTok、Shopee、Facebook 等平台及其他电子商务渠道上建设、运营并发展经营体系。', en: 'Building, operating, and developing business systems across TikTok, Shopee, Facebook, and other e-commerce channels.' },
       },
       {
-        value: { vi: 'Trọn gói A–Z', zh: '全流程一站式', en: 'End-to-End' },
-        description: { vi: 'Tìm nguồn, OEM/ODM đến thông quan', zh: '从找货、定制到清关交付', en: 'From sourcing to customs clearance' },
+        number: '03',
+        title: { vi: 'Hỗ trợ doanh nghiệp nước ngoài tại Việt Nam', zh: '支持外国企业在越南开展业务', en: 'Supporting Foreign Businesses in Vietnam' },
+        description: { vi: 'Kết nối đối tác, hỗ trợ nghiên cứu thị trường, phát triển hệ thống phân phối và tìm kiếm cơ hội kinh doanh tại Việt Nam.', zh: '对接合作伙伴，支持市场调研、分销体系建设及在越南寻找商业机会。', en: 'Connecting partners and supporting market research, distribution system development, and the search for business opportunities in Vietnam.' },
+      },
+      {
+        number: '04',
+        title: { vi: 'Kết nối đầu tư và phát triển dự án', zh: '对接投资与项目发展', en: 'Investment Connection and Project Development' },
+        description: { vi: 'Kết nối nguồn vốn FDI, đặc biệt từ Trung Quốc, với các doanh nghiệp và dự án tiềm năng tại Việt Nam, góp phần thúc đẩy hợp tác đầu tư song phương.', zh: '将外商直接投资（特别是来自中国的资金）与越南具有发展潜力的企业和项目对接，推动双边投资合作。', en: 'Connecting FDI sources, particularly from China, with promising enterprises and projects in Vietnam to advance bilateral investment cooperation.' },
       },
     ],
+    coreValues: {
+      vi: 'YUNA Việt Nam lấy uy tín, hiệu quả hợp tác và giá trị phát triển bền vững làm nền tảng hoạt động. Chúng tôi tin rằng mỗi mối quan hệ hợp tác không chỉ tạo ra cơ hội kinh doanh trước mắt mà còn là nền móng cho những giá trị lâu dài.',
+      zh: 'YUNA 越南以信誉、合作成效和可持续发展价值为经营基础。我们相信，每一份合作关系不仅能创造眼前的商业机会，更是奠定长期价值的基石。',
+      en: 'YUNA Vietnam grounds its operations in credibility, cooperation efficiency, and sustainable development value. We believe that every partnership creates not only immediate business opportunities, but also a foundation for lasting value.',
+    },
+    slogan: {
+      vi: 'YUNA VIỆT NAM – KẾT NỐI NGUỒN LỰC – KIẾN TẠO CƠ HỘI – PHÁT TRIỂN BỀN VŨNG.',
+      zh: 'YUNA 越南 – 链接资源 – 创造机遇 – 稳健发展。',
+      en: 'YUNA VIETNAM – CONNECTING RESOURCES – CREATING OPPORTUNITIES – SUSTAINABLE DEVELOPMENT.',
+    },
   },
 
-
+  visionMission: {
+    eyebrow: {
+      vi: 'ĐỊNH HƯỚNG CHIẾN LƯỢC',
+      zh: '战略方向',
+      en: 'STRATEGIC DIRECTION',
+    },
+    vision: {
+      title: { vi: 'TẦM NHÌN', zh: '愿景', en: 'VISION' },
+      paragraph1: {
+        vi: 'YUNA Việt Nam hướng tới trở thành doanh nghiệp kết nối thương mại và đầu tư đa ngành uy tín, là cầu nối chiến lược giữa doanh nghiệp Việt Nam, Trung Quốc và thị trường quốc tế.',
+        zh: 'YUNA 越南致力于成为值得信赖的多行业贸易与投资对接企业，成为连接越南、中国企业与国际市场的战略桥梁。',
+        en: 'YUNA Vietnam strives to become a trusted multi-sector trade and investment connector, serving as a strategic bridge between Vietnamese and Chinese businesses and international markets.',
+      },
+      paragraph2: {
+        vi: 'Chúng tôi đặt mục tiêu xây dựng một hệ sinh thái kinh doanh toàn diện, kết nối hiệu quả các nguồn lực về hàng hóa, công nghệ, vốn đầu tư, đối tác và thị trường; tạo điều kiện để doanh nghiệp mở rộng quy mô, nâng cao năng lực cạnh tranh và phát triển bền vững.',
+        zh: '我们致力于构建全面的商业生态体系，高效整合商品、技术、投资资本、合作伙伴与市场资源，为企业扩大经营规模、提升竞争力并实现可持续发展创造条件。',
+        en: 'We aim to build a comprehensive business ecosystem that effectively connects resources in goods, technology, investment capital, partnerships, and markets, enabling businesses to scale, strengthen their competitiveness, and grow sustainably.',
+      },
+    },
+    mission: {
+      title: { vi: 'SỨ MỆNH', zh: '使命', en: 'MISSION' },
+      intro: {
+        vi: 'YUNA Việt Nam mang sứ mệnh kết nối nguồn lực, thúc đẩy hợp tác và kiến tạo cơ hội phát triển cho cộng đồng doanh nghiệp.',
+        zh: 'YUNA 越南肩负着连接资源、促进合作并为企业界创造发展机遇的使命。',
+        en: 'YUNA Vietnam’s mission is to connect resources, foster cooperation, and create growth opportunities for the business community.',
+      },
+      subheading: {
+        vi: 'Chúng tôi tập trung vào việc:',
+        zh: '我们重点致力于：',
+        en: 'We focus on:',
+      },
+      items: [
+        {
+          number: '01',
+          title: { vi: 'Kết nối nguồn hàng', zh: '对接货源', en: 'Connecting Businesses to Sources' },
+          description: {
+            vi: 'Giúp doanh nghiệp Việt Nam tiếp cận nguồn hàng, nhà sản xuất và chuỗi cung ứng chất lượng tại Trung Quốc.',
+            zh: '帮助越南企业对接中国的优质货源、生产商及供应链。',
+            en: 'Helping Vietnamese businesses access quality goods, manufacturers, and supply chains in China.',
+          },
+        },
+        {
+          number: '02',
+          title: { vi: 'Phát triển thị trường', zh: '拓展市场', en: 'Developing Markets' },
+          description: {
+            vi: 'Đồng hành cùng doanh nghiệp trong hoạt động thương mại điện tử, xây dựng thương hiệu và mở rộng hệ thống phân phối.',
+            zh: '陪伴企业开展电子商务、建设品牌并拓展分销体系。',
+            en: 'Supporting businesses in e-commerce, brand building, and distribution network expansion.',
+          },
+        },
+        {
+          number: '03',
+          title: { vi: 'Thúc đẩy hợp tác quốc tế', zh: '促进国际合作', en: 'Advancing International Cooperation' },
+          description: {
+            vi: 'Hỗ trợ doanh nghiệp nước ngoài tiếp cận thị trường Việt Nam, tìm kiếm đối tác và phát triển hoạt động kinh doanh.',
+            zh: '支持外国企业进入越南市场、寻找合作伙伴并拓展业务。',
+            en: 'Helping foreign businesses enter the Vietnamese market, find partners, and develop their operations.',
+          },
+        },
+        {
+          number: '04',
+          title: { vi: 'Kết nối đầu tư', zh: '对接投资', en: 'Connecting Investment' },
+          description: {
+            vi: 'Thu hút và kết nối nguồn vốn FDI với các dự án tiềm năng, góp phần thúc đẩy phát triển kinh tế.',
+            zh: '吸引并对接外商直接投资与优质项目，助力经济发展。',
+            en: 'Attracting and connecting FDI with promising projects to help drive economic development.',
+          },
+        },
+        {
+          number: '05',
+          title: { vi: 'Kiến tạo giá trị bền vững', zh: '创造可持续价值', en: 'Creating Sustainable Value' },
+          description: {
+            vi: 'Xây dựng mối quan hệ hợp tác minh bạch, hiệu quả và lâu dài trên nguyên tắc cùng phát triển.',
+            zh: '秉持共同发展的原则，建立透明、高效且长期的合作关系。',
+            en: 'Building transparent, effective, and lasting partnerships on the principle of shared growth.',
+          },
+        },
+      ],
+    },
+  },
 
   // ─── HERO ─────────────────────────────────────────────────
   hero: {
@@ -72,64 +184,570 @@ export const translations = {
   },
 
   whyChoose: {
-    eyebrow: { vi: 'Giá trị cốt lõi', zh: '核心优势', en: 'Core Values' },
-    title:   { vi: 'Vì sao chọn Yuna', zh: '为什么选择 Yuna', en: 'Why Choose Yuna' },
-    subtitle: { vi: 'Dịch vụ trọn gói cho khách sỉ, doanh nghiệp và dự án nhập hàng từ Trung Quốc.', zh: '为批发商、企业及工程项目提供一站式中国采购服务。', en: 'Turnkey China sourcing solutions for wholesalers, enterprises, and commercial projects.' },
+    eyebrow: { vi: 'GIÁ TRỊ CỐT LỖI', zh: '核心价值观', en: 'CORE VALUES' },
+    title:   { vi: 'Giá trị cốt lõi', zh: '核心价值观', en: 'Core Values' },
+    subtitle: {
+      vi: 'Những nguyên tắc kim chỉ nam định hình mọi hoạt động hợp tác và phát triển bền vững tại YUNA Việt Nam.',
+      zh: '指导 YUNA 越南一切合作与可持续发展的核心准则。',
+      en: 'The guiding principles shaping every partnership and sustainable growth at YUNA Vietnam.',
+    },
     features: [
-      { title: { vi: 'Nguồn tận gốc – Giá tại xưởng', zh: '源头直采 — 工厂直供价', en: 'Factory-Direct Sourcing & Pricing' }, desc: { vi: 'Làm việc trực tiếp với nhà máy, lược bớt khâu trung gian để giá cạnh tranh hơn.', zh: '直接与制造商合作，消除中间环节，确保价格竞争力。', en: 'Work directly with manufacturers, cutting middlemen to deliver factory-competitive pricing.' } },
-      { title: { vi: 'OEM/ODM theo yêu cầu', zh: 'OEM/ODM 定制服务', en: 'OEM/ODM on Demand' }, desc: { vi: 'Sản xuất theo mẫu mã, bao bì và thương hiệu riêng của khách.', zh: '按客户要求定制产品规格、包装及品牌标识。', en: 'Custom manufacturing to your spec, packaging, and private label.' } },
-      { title: { vi: 'Hỗ trợ thanh toán Alipay, WeChat Pay', zh: '支持支付宝、微信支付', en: 'Alipay & WeChat Pay Support' }, desc: { vi: 'Thanh toán cho nhà cung cấp Trung Quốc nhanh gọn, minh bạch.', zh: '快速、透明地完成对中国供应商的付款。', en: 'Fast, transparent payments to Chinese suppliers in their preferred channels.' } },
-      { title: { vi: 'Vận chuyển & hỗ trợ thông quan', zh: '跨境运输与清关协助', en: 'Freight & Customs Clearance' }, desc: { vi: 'Sắp xếp vận chuyển và hỗ trợ thủ tục để hàng về đúng hẹn.', zh: '统筹物流安排，协助处理海关手续，确保准时到货。', en: 'End-to-end freight coordination and customs support for on-time delivery.' } },
-      { title: { vi: 'Bảo hành & hỗ trợ chất lượng', zh: '质量保障与售后支持', en: 'Quality Assurance & After-Sales' }, desc: { vi: 'Kiểm hàng trước khi xuất, hỗ trợ xử lý sau bán khi có phát sinh.', zh: '出货前严格质检，出现问题及时跟进处理。', en: 'Pre-shipment QC inspection and responsive after-sales handling.' } },
-      { title: { vi: 'Phục vụ khách sỉ, doanh nghiệp & dự án', zh: '服务批发商、企业及工程项目', en: 'Wholesale, Enterprise & Project Orders' }, desc: { vi: 'Đáp ứng đơn số lượng lớn, đơn định kỳ và nhu cầu theo dự án.', zh: '支持大批量采购、周期性订单及项目专项采购需求。', en: 'Bulk orders, recurring procurement, and project-based supply all supported.' } },
+      {
+        number: '01',
+        title: { vi: 'UY TÍN', zh: '诚信', en: 'INTEGRITY' },
+        description: { vi: 'Giữ vững chữ tín, tạo dựng niềm tin.', zh: '坚守信誉，建立信任。', en: 'Upholding our word, building lasting trust.' },
+      },
+      {
+        number: '02',
+        title: { vi: 'KẾT NỐI', zh: '连接', en: 'CONNECTION' },
+        description: { vi: 'Gắn kết đối tác, chia sẻ nguồn lực.', zh: '凝聚合作伙伴，共享优质资源。', en: 'Uniting partners, sharing vital resources.' },
+      },
+      {
+        number: '03',
+        title: { vi: 'HIỆU QUẢ', zh: '高效', en: 'EFFICIENCY' },
+        description: { vi: 'Tối ưu nguồn lực, nâng cao giá trị.', zh: '优化资源配置，提升核心价值。', en: 'Optimizing resources, elevating value.' },
+      },
+      {
+        number: '04',
+        title: { vi: 'ĐỔI MỚI', zh: '创新', en: 'INNOVATION' },
+        description: { vi: 'Sáng tạo, linh hoạt, thích ứng.', zh: '勇于创造，灵活应变。', en: 'Creative, agile, and adaptable.' },
+      },
+      {
+        number: '05',
+        title: { vi: 'BỀN VỮNG', zh: '可持续', en: 'SUSTAINABILITY' },
+        description: { vi: 'Hợp tác lâu dài, cùng phát triển.', zh: '长期合作，携手共赢。', en: 'Long-term partnership, mutual growth.' },
+      },
     ],
   },
 
   // ─── INDUSTRIES ───────────────────────────────────────────
   industries: {
-    eyebrow: { vi: 'Danh mục cung ứng', zh: '供应品类', en: 'Supply Categories' },
-    title:   { vi: 'Ngành hàng Yuna cung ứng', zh: 'Yuna 覆盖的供应品类', en: 'Industries Yuna Supplies' },
-    subtitle: { vi: 'Đa ngành hàng, một đầu mối làm việc. Không thấy mặt hàng của bạn? Cứ gửi yêu cầu, Yuna sẽ tìm nguồn.', zh: '多品类覆盖，单一对接窗口。找不到您的品类？直接发送需求，Yuna 负责寻源。', en: "Multi-category, one point of contact. Don't see your product? Send a request and Yuna will source it." },
+    eyebrow: { vi: 'LĨNH VỰC HOẠT ĐỘNG', zh: '业务领域', en: 'BUSINESS SECTORS' },
+    title:   { vi: 'Lĩnh vực hoạt động', zh: '核心业务领域', en: 'Core Business Areas' },
+    subtitle: {
+      vi: 'YUNA Việt Nam tập trung phát triển 4 lĩnh vực kinh doanh trọng tâm:',
+      zh: 'YUNA 越南专注于发展四大核心业务领域：',
+      en: 'YUNA Vietnam focuses on developing four core business sectors:',
+    },
     items: [
-      { title: { vi: 'Đồ gia dụng', zh: '家用电器', en: 'Home Appliances' }, desc: { vi: 'Nồi chiên, ấm siêu tốc, nồi lẩu mini, nồi cơm điện, quạt...', zh: '空气炸锅、电热水壶、迷你火锅锅、电饭煲、风扇等', en: 'Air fryers, kettles, mini hot pots, rice cookers, fans...' }, badge: { vi: 'Giá tại xưởng', zh: '工厂直供价', en: 'Factory Price' } },
-      { title: { vi: 'Quà tặng', zh: '礼品定制', en: 'Corporate Gifts' }, desc: { vi: 'Cốc giữ nhiệt, bút, quà tặng doanh nghiệp in logo.', zh: '保温杯、钢笔、企业定制礼品印刷LOGO', en: 'Thermal mugs, pens, logo-branded corporate gifts.' }, badge: { vi: 'In logo OEM', zh: 'OEM 印刷', en: 'OEM Logo Print' } },
-      { title: { vi: 'Robot & thiết bị thông minh', zh: '智能设备与机器人', en: 'Robots & Smart Devices' }, desc: { vi: 'Robot và thiết bị điện tử thông minh theo nhu cầu.', zh: '按需采购机器人及智能电子设备', en: 'Robots and smart electronics sourced to spec.' }, badge: { vi: 'Sourcing theo mẫu', zh: '按样寻源', en: 'Sample Sourcing' } },
-      { title: { vi: 'Vải', zh: '布料面料', en: 'Textiles & Fabric' }, desc: { vi: 'Vải các loại cho sản xuất và kinh doanh.', zh: '各类面料，用于生产制造和商业销售', en: 'All fabric types for manufacturing and retail.' }, badge: { vi: 'Sỉ cuộn / Tấn', zh: '整卷/吨级批发', en: 'Roll / Ton Wholesale' } },
-      { title: { vi: 'Thiết bị chiếu sáng', zh: '照明设备', en: 'Lighting Equipment' }, desc: { vi: 'Đèn LED dân dụng, đèn công nghiệp, đèn trang trí và giải pháp chiếu sáng dự án.', zh: '民用LED灯具、工业照明、装饰灯具及工程项目照明解决方案。', en: 'Residential LED, industrial lighting, decorative fixtures, and commercial project solutions.' }, badge: { vi: 'Chiếu sáng công trình', zh: '工程照明', en: 'Project Lighting' } },
-      { title: { vi: 'Thiết bị xử lý nước thải', zh: '污水处理设备', en: 'Wastewater Treatment Equipment' }, desc: { vi: 'Máy bơm, máy thổi khí, vật liệu lọc và thiết bị xử lý nước thải công nghiệp.', zh: '水泵、鼓风机、滤料及工业污水处理成套设备。', en: 'Pumps, air blowers, filter media, and industrial wastewater treatment systems.' }, badge: { vi: 'Giải pháp môi trường', zh: '环保工程', en: 'Environmental Tech' } },
-      { title: { vi: 'Pin', zh: '电池', en: 'Batteries' }, desc: { vi: 'Pin và phụ kiện nguồn theo tiêu chuẩn yêu cầu.', zh: '电池及电源配件，符合客户技术标准', en: 'Batteries and power accessories to your standards.' }, badge: { vi: 'Tiêu chuẩn YC', zh: '客户标准', en: 'Client Standards' } },
+      {
+        number: '01',
+        title: { vi: 'THƯƠNG MẠI & XUẤT NHẬP KHẨU', zh: '贸易与进出口', en: 'TRADE & IMPORT-EXPORT' },
+        description: {
+          vi: 'Kết nối nguồn hàng, nhà máy và chuỗi cung ứng Trung Quốc, hỗ trợ doanh nghiệp Việt Nam phát triển kinh doanh.',
+          zh: '连接中国货源、工厂及供应链，助力越南企业拓展业务。',
+          en: 'Connecting China sourcing, factories, and supply chains to empower Vietnamese businesses.',
+        },
+        ctaText: { vi: 'Kết nối hợp tác', zh: '洽谈合作', en: 'Explore Partnership' },
+      },
+      {
+        number: '02',
+        title: { vi: 'THƯƠNG MẠI ĐIỆN TỬ & PHÂN PHỐI', zh: '电子商务与分销', en: 'E-COMMERCE & DISTRIBUTION' },
+        description: {
+          vi: 'Vận hành các nền tảng TikTok, Shopee, Facebook; phát triển thương hiệu và hệ thống phân phối đa kênh.',
+          zh: '运营 TikTok、Shopee、Facebook 等平台，打造品牌与全渠道分销体系。',
+          en: 'Operating TikTok, Shopee, and Facebook platforms; building brands and omnichannel distribution systems.',
+        },
+        ctaText: { vi: 'Kết nối hợp tác', zh: '洽谈合作', en: 'Explore Partnership' },
+      },
+      {
+        number: '03',
+        title: { vi: 'HỖ TRỢ DOANH NGHIỆP QUỐC TẾ', zh: '国际企业支持', en: 'INTERNATIONAL BUSINESS SUPPORT' },
+        description: {
+          vi: 'Đồng hành cùng doanh nghiệp nước ngoài tiếp cận thị trường, kết nối đối tác và phát triển hoạt động kinh doanh tại Việt Nam.',
+          zh: '陪伴外国企业开拓越南市场、对接合作伙伴并发展本地业务。',
+          en: 'Accompanying foreign enterprises in market entry, partner matching, and business expansion in Vietnam.',
+        },
+        ctaText: { vi: 'Kết nối hợp tác', zh: '洽谈合作', en: 'Explore Partnership' },
+      },
+      {
+        number: '04',
+        title: { vi: 'KẾT NỐI ĐẦU TƯ & PHÁT TRIỂN DỰ ÁN', zh: '投资对接与项目开发', en: 'INVESTMENT MATCHING & PROJECT DEVELOPMENT' },
+        description: {
+          vi: 'Kết nối nguồn vốn FDI, nhà đầu tư Trung Quốc với doanh nghiệp và các dự án tiềm năng tại Việt Nam.',
+          zh: '连接 FDI 资金、中国投资者与越南优质企业及潜力项目。',
+          en: 'Connecting FDI capital and Chinese investors with promising enterprises and projects in Vietnam.',
+        },
+        ctaText: { vi: 'Kết nối hợp tác', zh: '洽谈合作', en: 'Explore Partnership' },
+      },
     ],
-    requestLink: { vi: 'Yêu cầu tìm nguồn', zh: '发起寻源请求', en: 'Request Sourcing' },
-    customTitle: { vi: 'Ngành khác theo yêu cầu', zh: '其他品类按需定制', en: 'Other Categories on Request' },
-    customDesc:  { vi: 'Gửi yêu cầu, Yuna tìm nguồn và báo giá', zh: '发送需求，Yuna 负责寻源并报价', en: 'Send a request — Yuna sources and quotes' },
-    customCta:   { vi: 'Nhận báo giá', zh: '获取报价', en: 'Get a Quote' },
   },
 
   // ─── PROCESS ──────────────────────────────────────────────
   process: {
-    eyebrow: { vi: 'Quy trình 6 bước', zh: '六步合作流程', en: '6-Step Process' },
-    title:   { vi: 'Quy trình làm việc', zh: '合作工作流程', en: 'How We Work' },
-    subtitle: { vi: '6 bước rõ ràng, từ lúc bạn gửi yêu cầu đến khi nhận hàng.', zh: '清晰的六步流程，从提交需求到货物交付全程透明。', en: '6 clear steps from your first request to goods delivered.' },
-    steps: [
-      { label: { vi: 'BƯỚC 01', zh: '第 01 步', en: 'STEP 01' }, title: { vi: 'Tiếp nhận yêu cầu', zh: '需求接收', en: 'Requirement Intake' }, desc: { vi: 'Bạn gửi nhu cầu: mặt hàng, số lượng, tiêu chuẩn, ngân sách.', zh: '您提交需求：品类、数量、规格及预算。', en: 'You submit your needs: product, quantity, specs, and budget.' }, deliverable: { vi: '✓ Tư vấn & lên phương án miễn phí', zh: '✓ 免费咨询与方案制定', en: '✓ Free consultation & proposal' } },
-      { label: { vi: 'BƯỚC 02', zh: '第 02 步', en: 'STEP 02' }, title: { vi: 'Tìm nguồn & báo giá', zh: '寻源与报价', en: 'Sourcing & Quotation' }, desc: { vi: 'Yuna chọn nhà máy phù hợp, gửi báo giá và mẫu tham khảo.', zh: 'Yuna 筛选合适工厂，发送报价及参考样品。', en: 'Yuna selects the right factory and sends a quote with reference samples.' }, deliverable: { vi: '✓ Báo giá gốc tại xưởng trong 24h', zh: '✓ 24小时内提供工厂原始报价', en: '✓ Factory quote within 24 hours' } },
-      { label: { vi: 'BƯỚC 03', zh: '第 03 步', en: 'STEP 03' }, title: { vi: 'Đặt hàng / ODM • OEM • OBM • EMS • JDM', zh: '下单采购与生产 (ODM/OEM/OBM/EMS/JDM)', en: 'Ordering & Manufacturing (ODM/OEM/OBM/EMS/JDM)' }, desc: { vi: 'Chốt đơn, thanh toán qua Alipay/WeChat Pay và triển khai sản xuất linh hoạt theo các hình thức ODM, OEM, OBM, EMS, JDM theo đúng tiêu chuẩn yêu cầu.', zh: '确认订单，支持支付宝/微信支付，按客户标准灵活承接 ODM、OEM、OBM、EMS、JDM 等多种模式定制生产。', en: 'Order confirmation, seamless Alipay/WeChat Pay settlement, and flexible manufacturing across ODM, OEM, OBM, EMS, and JDM standards.' }, deliverable: { vi: '✓ Hợp đồng & thanh toán minh bạch', zh: '✓ 合同签署与透明付款', en: '✓ Contract & transparent payment' } },
-      { label: { vi: 'BƯỚC 04', zh: '第 04 步', en: 'STEP 04' }, title: { vi: 'Kiểm hàng', zh: '货物质检', en: 'QC Inspection' }, desc: { vi: 'Kiểm tra số lượng và chất lượng trước khi xuất xưởng.', zh: '出厂前对数量和质量进行严格检验。', en: 'Quantity and quality checked before goods leave the factory.' }, deliverable: { vi: '✓ Gửi ảnh/video QC thực tế tại kho TQ', zh: '✓ 实拍照片/视频质检报告', en: '✓ Real-time QC photos/videos from CN warehouse' } },
-      { label: { vi: 'BƯỚC 05', zh: '第 05 步', en: 'STEP 05' }, title: { vi: 'Vận chuyển & thông quan', zh: '运输与清关', en: 'Freight & Customs' }, desc: { vi: 'Gom hàng, vận chuyển về Việt Nam và hỗ trợ thủ tục thông quan.', zh: '拼货整合，运往越南，全程协助清关手续。', en: 'Cargo consolidation, shipping to Vietnam, full customs support.' }, deliverable: { vi: '✓ Theo dõi vận đơn xuyên suốt', zh: '✓ 全程货运追踪', en: '✓ End-to-end shipment tracking' } },
-      { label: { vi: 'BƯỚC 06', zh: '第 06 步', en: 'STEP 06' }, title: { vi: 'Giao hàng & bảo hành', zh: '交货与售后保障', en: 'Delivery & After-Sales' }, desc: { vi: 'Giao đến kho của bạn, hỗ trợ bảo hành và xử lý sau bán.', zh: '送货至您的仓库，提供质保及售后跟进服务。', en: 'Delivered to your warehouse with warranty and after-sales support.' }, deliverable: { vi: '✓ Giao tận kho & hỗ trợ sau bán', zh: '✓ 仓库直送与售后支持', en: '✓ Door-to-warehouse delivery & after-sales' } },
+    eyebrow: { vi: 'CẦU NỐI THƯƠNG MẠI', zh: '贸易桥梁', en: 'TRADE BRIDGE' },
+    title: {
+      vi: 'KẾT NỐI THƯƠNG MẠI VIỆT NAM – TRUNG QUỐC',
+      zh: '越中贸易连接',
+      en: 'VIETNAM – CHINA TRADE CONNECTION',
+    },
+    subtitle: {
+      vi: 'Kết nối nguồn hàng – Mở rộng chuỗi cung ứng – Phát triển kinh doanh',
+      zh: '连接货源 – 拓展供应链 – 发展业务',
+      en: 'Connecting Sourcing – Expanding Supply Chains – Growing Business',
+    },
+    intro: {
+      vi: 'YUNA Việt Nam đóng vai trò cầu nối thương mại giữa doanh nghiệp Việt Nam và Trung Quốc, hỗ trợ tìm kiếm nguồn hàng, kết nối nhà sản xuất và phát triển chuỗi cung ứng, góp phần tối ưu chi phí và nâng cao năng lực cạnh tranh cho doanh nghiệp.',
+      zh: 'YUNA 越南致力于成为越南企业与中国之间的贸易桥梁，协助寻找货源、对接生产商并发展供应链，助力企业优化成本、提升竞争力。',
+      en: 'YUNA Vietnam serves as a trade bridge between Vietnamese businesses and China, helping source products, connect with manufacturers, and develop supply chains to optimize costs and strengthen business competitiveness.',
+    },
+    activitiesHeading: {
+      vi: 'CÁC HOẠT ĐỘNG TRỌNG TÂM',
+      zh: '重点业务活动',
+      en: 'CORE ACTIVITIES',
+    },
+    activities: [
+      {
+        number: '01',
+        title: { vi: 'Tìm kiếm nguồn hàng', zh: '寻找货源', en: 'Sourcing Products' },
+        description: {
+          vi: 'Kết nối nhà máy, nhà cung cấp và nguồn hàng hóa tại Trung Quốc.',
+          zh: '对接中国工厂、供应商及各类商品货源。',
+          en: 'Connecting businesses with factories, suppliers, and product sources in China.',
+        },
+      },
+      {
+        number: '02',
+        title: { vi: 'Kết nối sản xuất', zh: '对接生产', en: 'Connecting Manufacturing' },
+        description: {
+          vi: 'Tìm kiếm đối tác gia công, sản xuất theo yêu cầu.',
+          zh: '寻找代工合作伙伴，按需求安排生产。',
+          en: 'Finding manufacturing partners for contract production to specification.',
+        },
+      },
+      {
+        number: '03',
+        title: { vi: 'Hỗ trợ xuất nhập khẩu', zh: '进出口支持', en: 'Import and Export Support' },
+        description: {
+          vi: 'Kết nối các đơn vị vận chuyển, logistics và thủ tục thương mại.',
+          zh: '对接运输、物流及贸易手续服务。',
+          en: 'Connecting businesses with freight, logistics, and trade procedure providers.',
+        },
+      },
+      {
+        number: '04',
+        title: { vi: 'Phát triển đối tác', zh: '拓展合作伙伴', en: 'Developing Partnerships' },
+        description: {
+          vi: 'Kết nối doanh nghiệp Việt Nam với nhà sản xuất và đối tác Trung Quốc.',
+          zh: '对接越南企业与中国生产商及合作伙伴。',
+          en: 'Connecting Vietnamese businesses with Chinese manufacturers and partners.',
+        },
+      },
+      {
+        number: '05',
+        title: { vi: 'Tư vấn chuỗi cung ứng', zh: '供应链咨询', en: 'Supply Chain Advisory' },
+        description: {
+          vi: 'Hỗ trợ tối ưu nguồn hàng, chi phí và phương án kinh doanh.',
+          zh: '协助优化货源、成本及经营方案。',
+          en: 'Helping optimize sourcing, costs, and business plans.',
+        },
+      },
     ],
+    benefitsHeading: {
+      vi: 'GIÁ TRỊ MANG LẠI',
+      zh: '合作价值',
+      en: 'VALUE DELIVERED',
+    },
+    benefits: [
+      {
+        vi: 'Tiếp cận nguồn hàng và nhà sản xuất trực tiếp.',
+        zh: '直接对接货源与生产商。',
+        en: 'Direct access to product sources and manufacturers.',
+      },
+      {
+        vi: 'Mở rộng mạng lưới đối tác Việt – Trung.',
+        zh: '拓展越中合作伙伴网络。',
+        en: 'Expanding the Vietnam-China partner network.',
+      },
+      {
+        vi: 'Tối ưu chi phí và thời gian tìm kiếm nguồn hàng.',
+        zh: '优化货源搜寻成本与时间。',
+        en: 'Optimizing the cost and time required to find products.',
+      },
+      {
+        vi: 'Tạo cơ hội hợp tác thương mại lâu dài.',
+        zh: '创造长期贸易合作机会。',
+        en: 'Creating opportunities for long-term trade partnerships.',
+      },
+    ],
+    cta: { vi: 'Kết nối ngay', zh: '立即联系', en: 'Connect Now' },
+    slogan: {
+      vi: 'YUNA VIỆT NAM – CẦU NỐI THƯƠNG MẠI, KẾT NỐI CƠ HỘI VIỆT – TRUNG.',
+      zh: 'YUNA 越南 – 贸易桥梁，连接越中机遇。',
+      en: 'YUNA VIETNAM – A TRADE BRIDGE CONNECTING VIETNAM-CHINA OPPORTUNITIES.',
+    },
+  },
+
+  ecommerce: {
+    eyebrow: {
+      vi: 'THƯƠNG MẠI ĐIỆN TỬ & PHÂN PHỐI',
+      zh: '电子商务与分销',
+      en: 'E-COMMERCE & DISTRIBUTION',
+    },
+    title: {
+      vi: 'THƯƠNG MẠI ĐIỆN TỬ VÀ PHÂN PHỐI',
+      zh: '电子商务与全渠道分销',
+      en: 'E-COMMERCE AND DISTRIBUTION',
+    },
+    subtitle: {
+      vi: 'Phát triển thương hiệu – Mở rộng thị trường – Tối ưu doanh thu',
+      zh: '打造品牌 – 拓展市场 – 优化营收',
+      en: 'Brand Building – Market Expansion – Revenue Optimization',
+    },
+    intro: {
+      vi: 'YUNA Việt Nam tập trung xây dựng và vận hành hệ thống kinh doanh đa kênh, ứng dụng nền tảng thương mại điện tử và các giải pháp marketing hiện đại nhằm đưa sản phẩm đến gần hơn với người tiêu dùng, nâng cao giá trị thương hiệu và mở rộng thị trường phân phối.',
+      zh: 'YUNA 越南专注于构建并运营多渠道商业体系，运用电子商务平台及现代营销方案，让产品更贴近消费者，提升品牌价值并拓展分销市场。',
+      en: 'YUNA Vietnam focuses on building and operating an omnichannel business system, using e-commerce platforms and modern marketing solutions to bring products closer to consumers, strengthen brand value, and expand distribution markets.',
+    },
+    activitiesHeading: {
+      vi: 'CÁC HOẠT ĐỘNG TRỌNG TÂM',
+      zh: '重点业务活动',
+      en: 'CORE ACTIVITIES',
+    },
+    activities: [
+      {
+        number: '01',
+        title: { vi: 'Vận hành sàn thương mại điện tử', zh: '运营电子商务平台', en: 'E-Commerce Platform Operations' },
+        description: {
+          vi: 'TikTok Shop, Shopee và các nền tảng bán hàng trực tuyến.',
+          zh: 'TikTok Shop、Shopee 及其他在线销售平台。',
+          en: 'TikTok Shop, Shopee, and other online sales platforms.',
+        },
+      },
+      {
+        number: '02',
+        title: { vi: 'Marketing và phát triển thương hiệu', zh: '营销与品牌发展', en: 'Marketing and Brand Development' },
+        description: {
+          vi: 'Xây dựng chiến lược truyền thông, quảng bá sản phẩm.',
+          zh: '制定传播策略，推广产品。',
+          en: 'Developing communications strategies and promoting products.',
+        },
+      },
+      {
+        number: '03',
+        title: { vi: 'Kết nối KOL/KOC', zh: '对接 KOL/KOC', en: 'KOL/KOC Partnerships' },
+        description: {
+          vi: 'Booking người ảnh hưởng, phát triển nội dung và gia tăng nhận diện thương hiệu.',
+          zh: '对接影响者合作，开发内容并提升品牌知名度。',
+          en: 'Arranging influencer partnerships, developing content, and increasing brand awareness.',
+        },
+      },
+      {
+        number: '04',
+        title: { vi: 'Livestream bán hàng', zh: '直播带货', en: 'Livestream Commerce' },
+        description: {
+          vi: 'Xây dựng và vận hành hệ thống livestream chuyên nghiệp.',
+          zh: '构建并运营专业直播体系。',
+          en: 'Building and operating a professional livestreaming system.',
+        },
+      },
+      {
+        number: '05',
+        title: { vi: 'Phát triển hệ thống phân phối', zh: '发展分销体系', en: 'Distribution Network Development' },
+        description: {
+          vi: 'Mở rộng kênh bán hàng trực tuyến và mạng lưới phân phối.',
+          zh: '拓展线上销售渠道与分销网络。',
+          en: 'Expanding online sales channels and distribution networks.',
+        },
+      },
+    ],
+    benefitsHeading: {
+      vi: 'GIÁ TRỊ MANG LẠI',
+      zh: '合作价值',
+      en: 'VALUE DELIVERED',
+    },
+    benefits: [
+      {
+        vi: 'Gia tăng độ nhận diện thương hiệu.',
+        zh: '提升品牌知名度。',
+        en: 'Increasing brand awareness.',
+      },
+      {
+        vi: 'Mở rộng tệp khách hàng và thị trường.',
+        zh: '扩大客户群体与市场范围。',
+        en: 'Expanding customer reach and markets.',
+      },
+      {
+        vi: 'Tối ưu hiệu quả kinh doanh đa kênh.',
+        zh: '优化全渠道经营成效。',
+        en: 'Optimizing omnichannel business performance.',
+      },
+      {
+        vi: 'Thúc đẩy doanh số và phát triển thương hiệu dài hạn.',
+        zh: '促进销售增长与品牌长期发展。',
+        en: 'Driving sales and long-term brand growth.',
+      },
+    ],
+    platforms: [
+      { vi: 'TikTok Shop', zh: 'TikTok Shop', en: 'TikTok Shop' },
+      { vi: 'Shopee', zh: 'Shopee', en: 'Shopee' },
+      { vi: 'Facebook', zh: 'Facebook', en: 'Facebook' },
+      { vi: 'Livestream', zh: '直播', en: 'Livestream' },
+      { vi: 'KOL/KOC', zh: 'KOL/KOC', en: 'KOL/KOC' },
+    ],
+    cta: { vi: 'Hợp tác phân phối', zh: '洽谈分销合作', en: 'Partner on Distribution' },
+    slogan: {
+      vi: 'YUNA VIỆT NAM – KẾT NỐI SẢN PHẨM VỚI THỊ TRƯỜNG, KẾT NỐI THƯƠNG HIỆU VỚI NGƯỜI TIÊU DÙNG.',
+      zh: 'YUNA 越南 – 连接产品与市场，连接品牌与消费者。',
+      en: 'YUNA VIETNAM – CONNECTING PRODUCTS WITH MARKETS, BRANDS WITH CONSUMERS.',
+    },
+  },
+
+  products: {
+    eyebrow: {
+      vi: 'DANH MỤC SẢN PHẨM',
+      zh: '产品目录',
+      en: 'PRODUCT CATALOG',
+    },
+    title: {
+      vi: 'SẢN PHẨM NỔI BẬT',
+      zh: '精选产品',
+      en: 'FEATURED PRODUCTS',
+    },
+    intro: {
+      vi: 'Khám phá các sản phẩm gia dụng và tiện ích được YUNA Việt Nam lựa chọn.',
+      zh: '探索由 YUNA 越南精选的家居用品与实用产品。',
+      en: 'Explore home and lifestyle products selected by YUNA Vietnam.',
+    },
+    modelLabel: {
+      vi: 'Model',
+      zh: '型号',
+      en: 'Model',
+    },
+    viewSpecifications: {
+      vi: 'Xem thông số chi tiết →',
+      zh: '查看详细参数 →',
+      en: 'View Specifications →',
+    },
+    certificate: {
+      vi: 'Có chứng từ',
+      zh: '附相关文件',
+      en: 'Documents available',
+    },
+    certificateFull: {
+      vi: 'Có chứng từ đầy đủ',
+      zh: '附完整文件',
+      en: 'Full documentation available',
+    },
+    requestQuote: {
+      vi: 'Yêu cầu báo giá sỉ mã này',
+      zh: '申请此型号批发报价',
+      en: 'Request a wholesale quote for this model',
+    },
+    close: {
+      vi: 'Đóng',
+      zh: '关闭',
+      en: 'Close',
+    },
+    productQuoteNote: {
+      vi: 'Tôi muốn nhận báo giá sỉ cho sản phẩm: {product}.',
+      zh: '我想咨询该产品的批发报价：{product}。',
+      en: 'I would like a wholesale quote for: {product}.',
+    },
+  },
+
+  investment: {
+    eyebrow: {
+      vi: 'ĐẦU TƯ & DỰ ÁN',
+      zh: '投资与项目',
+      en: 'INVESTMENT & PROJECTS',
+    },
+    title: {
+      vi: 'KẾT NỐI ĐẦU TƯ VÀ PHÁT TRIỂN DỰ ÁN',
+      zh: '投资对接与项目开发',
+      en: 'INVESTMENT CONNECTION AND PROJECT DEVELOPMENT',
+    },
+    subtitle: {
+      vi: 'Kết nối nguồn vốn – Đồng hành đầu tư – Kiến tạo giá trị',
+      zh: '对接资金 – 陪伴投资 – 创造价值',
+      en: 'Connecting Capital – Supporting Investment – Creating Value',
+    },
+    intro: {
+      vi: 'YUNA Việt Nam đóng vai trò cầu nối giữa nhà đầu tư quốc tế, đặc biệt là Trung Quốc, với doanh nghiệp và các dự án tiềm năng tại Việt Nam.',
+      zh: 'YUNA 越南致力于成为国际投资者，特别是中国投资者，与越南企业及潜力项目之间的桥梁。',
+      en: 'YUNA Vietnam serves as a bridge between international investors, particularly those from China, and promising businesses and projects in Vietnam.',
+    },
+    activitiesHeading: {
+      vi: 'HOẠT ĐỘNG TRỌNG TÂM',
+      zh: '重点活动',
+      en: 'CORE ACTIVITIES',
+    },
+    activities: [
+      {
+        number: '01',
+        text: {
+          vi: 'Kết nối nguồn vốn đầu tư FDI Trung Quốc.',
+          zh: '对接中国外商直接投资资金。',
+          en: 'Connecting Chinese FDI capital.',
+        },
+      },
+      {
+        number: '02',
+        text: {
+          vi: 'Tìm kiếm và phát triển các dự án tiềm năng.',
+          zh: '发掘并发展具有潜力的项目。',
+          en: 'Identifying and developing promising projects.',
+        },
+      },
+      {
+        number: '03',
+        text: {
+          vi: 'Kết nối nhà đầu tư với doanh nghiệp Việt Nam.',
+          zh: '对接投资者与越南企业。',
+          en: 'Connecting investors with Vietnamese businesses.',
+        },
+      },
+      {
+        number: '04',
+        text: {
+          vi: 'Hợp tác phát triển dự án công nghiệp, thương mại và dịch vụ.',
+          zh: '合作开发工业、贸易及服务业项目。',
+          en: 'Collaborating on industrial, commercial, and service-sector projects.',
+        },
+      },
+      {
+        number: '05',
+        text: {
+          vi: 'Thúc đẩy hợp tác đầu tư song phương.',
+          zh: '促进双边投资合作。',
+          en: 'Promoting bilateral investment cooperation.',
+        },
+      },
+    ],
+    slogan: {
+      vi: 'YUNA – KẾT NỐI NGUỒN VỐN, KIẾN TẠO CƠ HỘI ĐẦU TƯ.',
+      zh: 'YUNA – 对接资本，创造投资机遇。',
+      en: 'YUNA – CONNECTING CAPITAL, CREATING INVESTMENT OPPORTUNITIES.',
+    },
   },
 
   // ─── PARTNERS ─────────────────────────────────────────────
   partners: {
     eyebrow: { vi: 'Mạng lưới tin cậy', zh: '可信赖的合作网络', en: 'Trusted Network' },
-    title:   { vi: 'Khách hàng & đối tác của chúng tôi', zh: '我们的客户与合作伙伴', en: 'Our Clients & Partners' },
-    subtitle: { vi: 'Những doanh nghiệp đã đồng hành cùng Yuna.', zh: '与 Yuna 携手共进的企业。', en: 'Businesses that have partnered with Yuna.' },
+    title: {
+      vi: 'NĂNG LỰC VÀ HỆ SINH THÁI ĐỐI TÁC',
+      zh: '合作能力与伙伴生态系统',
+      en: 'CAPABILITIES AND PARTNER ECOSYSTEM',
+    },
+    subtitle: {
+      vi: 'Kết nối nguồn lực – Mở rộng hợp tác – Phát triển hệ sinh thái',
+      zh: '连接资源 – 拓展合作 – 发展生态体系',
+      en: 'Connecting Resources – Expanding Partnerships – Growing the Ecosystem',
+    },
+    intro: {
+      vi: 'YUNA Việt Nam chú trọng xây dựng mạng lưới đối tác đa ngành trong và ngoài nước, tạo nền tảng kết nối nguồn lực và triển khai các cơ hội hợp tác thương mại, đầu tư.',
+      zh: 'YUNA 越南注重构建国内外多行业合作网络，为资源对接以及贸易与投资合作机会的落地奠定基础。',
+      en: 'YUNA Vietnam is committed to building a cross-sector partner network at home and abroad, creating a foundation for connecting resources and advancing trade and investment opportunities.',
+    },
+    ecosystemHeading: {
+      vi: 'HỆ SINH THÁI ĐỐI TÁC',
+      zh: '合作伙伴生态',
+      en: 'PARTNER ECOSYSTEM',
+    },
+    ecosystem: [
+      {
+        vi: 'Doanh nghiệp và tổ chức kinh tế tại Việt Nam.',
+        zh: '越南企业及经济组织。',
+        en: 'Businesses and economic organizations in Vietnam.',
+      },
+      {
+        vi: 'Nhà máy, nhà sản xuất và nhà cung cấp Trung Quốc.',
+        zh: '中国工厂、制造商及供应商。',
+        en: 'Factories, manufacturers, and suppliers in China.',
+      },
+      {
+        vi: 'Đối tác logistics và xuất nhập khẩu.',
+        zh: '物流及进出口合作伙伴。',
+        en: 'Logistics and import-export partners.',
+      },
+      {
+        vi: 'Đối tác thương mại điện tử và phân phối.',
+        zh: '电子商务与分销合作伙伴。',
+        en: 'E-commerce and distribution partners.',
+      },
+      {
+        vi: 'Nhà đầu tư và đơn vị phát triển dự án.',
+        zh: '投资者及项目开发机构。',
+        en: 'Investors and project development organizations.',
+      },
+    ],
+    declaration: {
+      vi: 'SỨC MẠNH CỦA YUNA LÀ KHẢ NĂNG KẾT NỐI VÀ HUY ĐỘNG NGUỒN LỰC TỪ NHIỀU THỊ TRƯỜNG VÀ LĨNH VỰC.',
+      zh: 'YUNA 的优势在于能够连接并整合来自多个市场与领域的资源。',
+      en: 'YUNA’s strength lies in connecting and mobilizing resources across markets and sectors.',
+    },
+    developmentTitle: {
+      vi: 'ĐỊNH HƯỚNG PHÁT TRIỂN',
+      zh: '发展方向',
+      en: 'DEVELOPMENT DIRECTION',
+    },
+    developmentSubtitle: {
+      vi: 'Mở rộng hệ sinh thái – Nâng tầm hợp tác – Phát triển bền vững',
+      zh: '拓展生态体系 – 提升合作水平 – 实现可持续发展',
+      en: 'Expanding the Ecosystem – Advancing Partnerships – Growing Sustainably',
+    },
+    developmentIntro: {
+      vi: 'YUNA Việt Nam hướng đến xây dựng hệ sinh thái kinh doanh đa ngành, không ngừng mở rộng quy mô hoạt động và nâng cao năng lực kết nối thương mại, đầu tư quốc tế.',
+      zh: 'YUNA 越南致力于构建多行业商业生态体系，持续扩大业务规模，提升国际贸易与投资对接能力。',
+      en: 'YUNA Vietnam aims to build a multi-sector business ecosystem, continually expanding its operations and strengthening its capacity to connect international trade and investment.',
+    },
+    strategiesHeading: {
+      vi: 'ĐỊNH HƯỚNG CHIẾN LƯỢC',
+      zh: '战略方向',
+      en: 'STRATEGIC DIRECTIONS',
+    },
+    strategies: [
+      {
+        number: '01',
+        text: {
+          vi: 'Mở rộng hệ sinh thái thương mại Việt Nam – Trung Quốc.',
+          zh: '拓展越中贸易生态体系。',
+          en: 'Expanding the Vietnam-China trade ecosystem.',
+        },
+      },
+      {
+        number: '02',
+        text: {
+          vi: 'Phát triển mạng lưới doanh nghiệp và đối tác quốc tế.',
+          zh: '发展企业与国际合作伙伴网络。',
+          en: 'Developing a network of businesses and international partners.',
+        },
+      },
+      {
+        number: '03',
+        text: {
+          vi: 'Mở rộng các lĩnh vực kinh doanh tiềm năng.',
+          zh: '拓展具有潜力的业务领域。',
+          en: 'Expanding into promising business sectors.',
+        },
+      },
+      {
+        number: '04',
+        text: {
+          vi: 'Phát triển hệ thống thương mại điện tử và phân phối đa kênh.',
+          zh: '发展电子商务与全渠道分销体系。',
+          en: 'Developing e-commerce and omnichannel distribution systems.',
+        },
+      },
+      {
+        number: '05',
+        text: {
+          vi: 'Kết nối nguồn vốn và tham gia phát triển các dự án đầu tư dài hạn.',
+          zh: '对接资金，参与长期投资项目的开发。',
+          en: 'Connecting capital and participating in the development of long-term investment projects.',
+        },
+      },
+    ],
+    goal: {
+      vi: 'MỤC TIÊU: Xây dựng YUNA trở thành đối tác kết nối thương mại và đầu tư uy tín, tạo ra giá trị thiết thực cho doanh nghiệp và cộng đồng.',
+      zh: '目标：将 YUNA 打造为值得信赖的贸易与投资对接伙伴，为企业和社会创造切实价值。',
+      en: 'GOAL: Establish YUNA as a trusted trade and investment partner that creates tangible value for businesses and communities.',
+    },
   },
 
   // ─── CONTACT ──────────────────────────────────────────────
   contact: {
-    title:    { vi: 'Đăng ký nhận tư vấn & báo giá', zh: '立即咨询与索取报价', en: 'Get Consultation & Quotation' },
+    title:    { vi: 'YUNA VIỆT NAM – KẾT NỐI ĐỂ CÙNG PHÁT TRIỂN', zh: 'YUNA 越南 – 携手连接，共同发展', en: 'YUNA VIETNAM – CONNECTING TO GROW TOGETHER' },
     subtitle: { vi: 'Điền thông tin, Yuna sẽ liên hệ trong thời gian sớm nhất để tư vấn nguồn hàng phù hợp.', zh: '填写信息，Yuna 将尽快联系您，提供专业采购咨询。', en: 'Fill in your details and Yuna will reach out promptly with tailored sourcing advice.' },
     checks: [
       { vi: 'Báo giá theo yêu cầu, không phát sinh ẩn', zh: '按需报价，无隐性费用', en: 'Custom quote — no hidden fees' },
@@ -194,7 +812,7 @@ export const translations = {
     ],
     support: [
       { vi: 'Dịch vụ', zh: '服务项目', en: 'Services', href: '#dich-vu' },
-      { vi: 'Quy trình', zh: '合作流程', en: 'Process', href: '#quy-trinh' },
+      { vi: 'Kết nối Việt – Trung', zh: '中越贸易', en: 'VN–CN Trade', href: '#process' },
       { vi: 'Đối tác', zh: '合作伙伴', en: 'Partners', href: '#doi-tac' },
       { vi: 'Đăng ký tư vấn', zh: '立即咨询', en: 'Get Consultation', href: '#lien-he' },
     ],

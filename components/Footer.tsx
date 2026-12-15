@@ -39,7 +39,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold mb-4 text-white"><LanguageTransition>{tx(f.industriesCol, lang)}</LanguageTransition></h3>
             <ul className="space-y-2 text-sm text-[#A8A095]">
               {f.industries.map((item, i) => (
-                <li key={i}><a href="#nganh-hang" className="hover:text-[#E67E22] transition-colors"><LanguageTransition>{tx(item, lang)}</LanguageTransition></a></li>
+                <li key={i}><a href="#industries" className="hover:text-[#E67E22] transition-colors"><LanguageTransition>{tx(item, lang)}</LanguageTransition></a></li>
               ))}
             </ul>
           </div>

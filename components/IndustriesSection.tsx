@@ -1,75 +1,94 @@
 'use client';
 
-import { Home, Gift, Bot, Scissors, Lightbulb, Droplets, Battery, Plus, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Ship, ShoppingCart, Globe2, Landmark, ArrowRight, type LucideIcon } from 'lucide-react';
 import { useLanguage, tx } from '@/lib/i18n/context';
 import MotionReveal from './MotionReveal';
 import LanguageTransition from './LanguageTransition';
 
-const ICONS = [Home, Gift, Bot, Scissors, Lightbulb, Droplets, Battery];
+const SECTOR_ICONS: LucideIcon[] = [Ship, ShoppingCart, Globe2, Landmark];
 
 export default function IndustriesSection() {
   const { lang, t } = useLanguage();
   const ind = t.industries;
 
-  const categories = ind.items.map((item, i) => ({
-    icon: ICONS[i],
-    title: tx(item.title, lang),
-    description: tx(item.desc, lang),
-    badge: tx(item.badge, lang),
-  }));
-
   return (
-    <section id="nganh-hang" className="py-20 md:py-24 bg-[#F9EFE6] border-y border-[#EADCCF]/70">
+    <section
+      id="industries"
+      className="border-y border-[#EADCCF]/70 bg-[#F9EFE6] py-20 md:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E67E22]/10 border border-[#E67E22]/20 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E67E22]" />
-              <span className="text-[#E67E22] text-xs font-bold tracking-widest uppercase"><LanguageTransition>{tx(ind.eyebrow, lang)}</LanguageTransition></span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#232E18] mb-4"><LanguageTransition>{tx(ind.title, lang)}</LanguageTransition></h2>
-            <p className="text-base md:text-lg text-[#5C554B] max-w-3xl mx-auto leading-relaxed"><LanguageTransition className="block">{tx(ind.subtitle, lang)}</LanguageTransition></p>
+          <div className="mb-12 text-center md:mb-14">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#E67E22]">
+              <LanguageTransition>{tx(ind.eyebrow, lang)}</LanguageTransition>
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-[#232E18] sm:text-4xl lg:text-5xl">
+              <LanguageTransition>{tx(ind.title, lang)}</LanguageTransition>
+            </h2>
+            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#5C554B] md:text-lg">
+              <LanguageTransition className="block">{tx(ind.subtitle, lang)}</LanguageTransition>
+            </p>
           </div>
         </MotionReveal>
-        <MotionReveal stagger>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((category, index) => (
-              <a key={index} href="#lien-he" className="group bg-[#FFFDFB] border border-[#EADCCF] rounded-2xl p-6 md:p-7 shadow-sm hover:shadow-xl hover:shadow-[#E67E22]/10 hover:border-[#E67E22]/50 hover:-translate-y-1 transition-all duration-300">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#E67E22]/10 border border-[#E67E22]/20 flex items-center justify-center text-[#E67E22] group-hover:bg-[#E67E22] group-hover:text-white transition-all duration-300">
-                    <category.icon className="w-6 h-6" strokeWidth={2} />
-                  </div>
-                  <span className="bg-[#3F4E2C]/10 text-[#3F4E2C] text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap"><LanguageTransition>{category.badge}</LanguageTransition></span>
-                </div>
-                <div className="mb-5">
-                  <h3 className="text-lg font-bold text-[#232E18] mb-2 group-hover:text-[#E67E22] transition-colors"><LanguageTransition>{category.title}</LanguageTransition></h3>
-                  <p className="text-sm text-[#5C554B] leading-relaxed"><LanguageTransition className="block">{category.description}</LanguageTransition></p>
-                </div>
-                <div className="pt-4 mt-5 border-t border-[#EADCCF]/60">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3F4E2C] group-hover:text-[#E67E22] transition-colors">
-                    <LanguageTransition>{tx(ind.requestLink, lang)}</LanguageTransition>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
-                  </span>
-                </div>
-              </a>
-            ))}
 
-            {/* Custom request card */}
-            <a href="#lien-he" className="group bg-gradient-to-br from-[#E67E22] to-[#D97706] rounded-2xl p-6 md:p-7 shadow-lg hover:shadow-2xl hover:shadow-[#E67E22]/30 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col items-center justify-center text-center min-h-[280px]">
-              <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                <Plus className="w-8 h-8 text-white" strokeWidth={2.5} />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2"><LanguageTransition>{tx(ind.customTitle, lang)}</LanguageTransition></h3>
-              <p className="text-sm text-white/90 mb-4"><LanguageTransition>{tx(ind.customDesc, lang)}</LanguageTransition></p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white group-hover:gap-2.5 transition-all">
-                <LanguageTransition>{tx(ind.customCta, lang)}</LanguageTransition>
-                <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-              </span>
-            </a>
+        <MotionReveal stagger>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
+            {ind.items.map((item, index) => {
+              const SectorIcon = SECTOR_ICONS[index];
+
+              if (!SectorIcon) {
+                throw new Error(`Missing business area icon for item ${item.number}`);
+              }
+
+              return (
+                <motion.a
+                  key={item.number}
+                  href="#lien-he"
+                  aria-label={`${tx(item.title, lang)}: ${tx(item.ctaText, lang)}`}
+                  className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-[#FFFDFB] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E67E22]/45 hover:shadow-xl hover:shadow-[#E67E22]/10 sm:p-8"
+                  variants={{
+                    hidden: { opacity: 0, y: 24 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+                    },
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-6 top-5 text-5xl font-black leading-none tracking-tight text-[#3F4E2C]/10 transition-colors duration-300 group-hover:text-[#E67E22]/20 sm:right-8 sm:top-6 sm:text-6xl"
+                  >
+                    {item.number}
+                  </span>
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-[#E67E22]/20 bg-[#E67E22]/10 text-[#E67E22] transition-colors duration-300 group-hover:bg-[#E67E22] group-hover:text-white">
+                    <SectorIcon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
+                  </div>
+
+                  <div className="mt-7">
+                    <h3 className="max-w-[30ch] text-lg font-bold leading-7 text-[#232E18] transition-colors duration-200 group-hover:text-[#E67E22] sm:text-xl">
+                      <LanguageTransition>{tx(item.title, lang)}</LanguageTransition>
+                    </h3>
+                    <p className="mt-3 max-w-[58ch] text-sm leading-6 text-[#5C554B] sm:text-base sm:leading-7">
+                      <LanguageTransition className="block">{tx(item.description, lang)}</LanguageTransition>
+                    </p>
+                  </div>
+
+                  <span className="mt-auto inline-flex items-center gap-2 border-t border-stone-200/80 pt-5 text-sm font-semibold text-[#3F4E2C] transition-colors duration-200 group-hover:text-[#E67E22]">
+                    <LanguageTransition>{tx(item.ctaText, lang)}</LanguageTransition>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      strokeWidth={2}
+                    />
+                  </span>
+                </motion.a>
+              );
+            })}
           </div>
         </MotionReveal>
       </div>
     </section>
   );
 }
-

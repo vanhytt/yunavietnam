@@ -1,14 +1,57 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useLanguage, tx } from '@/lib/i18n/context';
 import LanguageTransition from './LanguageTransition';
 
 export default function FloatingButtons() {
   const { lang, t } = useLanguage();
   const f = t.floating;
+  const [shouldHideButtons, setShouldHideButtons] = useState(false);
+
+  useEffect(() => {
+    const processSection = document.getElementById('process');
+    const ecommerceSection = document.getElementById('dich-vu');
+
+    if (!processSection && !ecommerceSection) {
+      return;
+    }
+
+    const isMobile = window.matchMedia('(max-width: 767px)');
+    const isVisible = (section: HTMLElement | null) => {
+      if (!section) {
+        return false;
+      }
+
+      const bounds = section.getBoundingClientRect();
+      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+    };
+    const updateVisibility = () => {
+      setShouldHideButtons(
+        isVisible(ecommerceSection) || (isMobile.matches && isVisible(processSection)),
+      );
+    };
+    const observer = new IntersectionObserver(updateVisibility);
+
+    if (processSection) {
+      observer.observe(processSection);
+    }
+
+    if (ecommerceSection) {
+      observer.observe(ecommerceSection);
+    }
+
+    window.addEventListener('resize', updateVisibility);
+    updateVisibility();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateVisibility);
+    };
+  }, []);
 
   return (
-    <div className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3 pointer-events-auto">
+    <div hidden={shouldHideButtons} className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3 pointer-events-auto">
       {/* Facebook */}
       <a
         href="https://www.facebook.com/yunavietnamfanpage/"

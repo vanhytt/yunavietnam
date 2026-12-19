@@ -461,10 +461,75 @@ export const translations = {
       zh: '探索由 YUNA 越南精选的家居用品与实用产品。',
       en: 'Explore home and lifestyle products selected by YUNA Vietnam.',
     },
+    categoryFilter: {
+      vi: 'Lọc theo danh mục sản phẩm',
+      zh: '按产品类别筛选',
+      en: 'Filter by product category',
+    },
+    categoryAll: {
+      vi: 'Tất cả',
+      zh: '全部',
+      en: 'All',
+    },
+    categoryHomeAppliances: {
+      vi: 'Gia dụng YUNA',
+      zh: 'YUNA 家居用品',
+      en: 'YUNA Home Appliances',
+    },
+    categoryAirFryer: {
+      vi: 'Nồi chiên không dầu',
+      zh: '空气炸锅',
+      en: 'Air Fryers',
+    },
+    categoryCorporateGifts: {
+      vi: 'Quà tặng doanh nghiệp',
+      zh: '企业礼品',
+      en: 'Corporate Gifts',
+    },
+    categoryKitchenOther: {
+      vi: 'Thiết bị bếp & Gia dụng khác',
+      zh: '厨房设备及其他家居用品',
+      en: 'Kitchen & Other Appliances',
+    },
+    categoryBathroom: {
+      vi: 'Thiết bị nhà tắm',
+      zh: '卫浴设备',
+      en: 'Bathroom Equipment',
+    },
+    showMore: {
+      vi: 'Xem thêm sản phẩm',
+      zh: '查看更多产品',
+      en: 'Show more products',
+    },
+    showLess: {
+      vi: 'Thu gọn sản phẩm',
+      zh: '收起产品',
+      en: 'Show fewer products',
+    },
+    imageComingSoon: {
+      vi: 'Hình ảnh đang được cập nhật',
+      zh: '产品图片正在更新',
+      en: 'Product image coming soon',
+    },
+    dealerPriceNote: {
+      vi: 'Giá đại lý tham khảo (chưa bao gồm thuế phí và vận chuyển; có thể thay đổi theo thị trường)',
+      zh: '经销商参考价（不含税费及运输费用，可能因市场情况而调整）',
+      en: 'Indicative dealer price (excludes taxes, fees, and shipping; subject to market changes)',
+    },
     modelLabel: {
       vi: 'Model',
       zh: '型号',
       en: 'Model',
+    },
+    priceLabel: {
+      vi: 'Giá',
+      zh: '价格',
+      en: 'Price',
+    },
+    productImage: {
+      vi: 'Ảnh sản phẩm {number}',
+      zh: '产品图片 {number}',
+      en: 'Product image {number}',
     },
     viewSpecifications: {
       vi: 'Xem thông số chi tiết →',

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { X } from 'lucide-react';
 import { useLanguage, tx } from '@/lib/i18n/context';
@@ -21,9 +21,13 @@ export default function ProductDetailModal({
   const content = t.products;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const productImages = product.image
+    ? [product.image, ...(product.additionalImages ?? [])]
+    : [];
+  const activeImage = productImages[activeImageIndex];
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
@@ -56,7 +60,7 @@ export default function ProductDetailModal({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
       document.removeEventListener('keydown', handleKeyDown);
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
@@ -88,16 +92,51 @@ export default function ProductDetailModal({
 
         <div className="border-b border-[#EADCCF]/70 bg-[#F9EFE6]/55 p-5 sm:p-8 lg:border-b-0 lg:border-r">
           <div className="relative aspect-square rounded-2xl border border-[#EADCCF] bg-white p-6 sm:p-8">
-            <div className="relative h-full w-full">
-              <Image
-                src={product.image}
-                alt={tx(product.name, lang)}
-                fill
-                sizes="(max-width: 1023px) 90vw, 40vw"
-                className="object-contain"
-              />
-            </div>
+            {activeImage ? (
+              <div className="relative h-full w-full">
+                <Image
+                  src={activeImage}
+                  alt={tx(product.name, lang)}
+                  fill
+                  sizes="(max-width: 1023px) 90vw, 40vw"
+                  className="object-contain"
+                />
+              </div>
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#F9EFE6]/45 px-5 text-center">
+                <span className="text-lg font-bold text-[#3F4E2C]">
+                  {tx(product.name, lang)}
+                </span>
+                <span className="text-sm leading-6 text-[#6A6258]">
+                  {tx(content.imageComingSoon, lang)}
+                </span>
+              </div>
+            )}
           </div>
+          {productImages.length > 1 && (
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
+              {productImages.map((image, index) => (
+                <button
+                  key={image}
+                  type="button"
+                  aria-label={tx(content.productImage, lang).replace('{number}', String(index + 1))}
+                  aria-pressed={activeImageIndex === index}
+                  onClick={() => setActiveImageIndex(index)}
+                  className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-lg border bg-white p-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E67E22] ${
+                    activeImageIndex === index ? 'border-[#E67E22]' : 'border-[#EADCCF]'
+                  }`}
+                >
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="64px"
+                    className="object-contain p-1"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
           <div className="mt-5 space-y-3">
             {product.model && (
               <p className="text-sm text-[#5C554B]">
@@ -131,6 +170,12 @@ export default function ProductDetailModal({
           >
             {tx(product.name, lang)}
           </h2>
+          {!product.hasDealerPrice && (
+            <p className="mt-4 text-sm text-[#4D4A43]">
+              <span className="font-semibold">{tx(content.priceLabel, lang)}:</span>{' '}
+              {tx(product.price, lang)}
+            </p>
+          )}
           <ul className="mt-6 space-y-3 text-sm leading-6 text-[#4D4A43] sm:text-[15px] sm:leading-7">
             {product.specs.map((spec, index) => (
               <li key={`${product.number}-${index}`} className="flex items-start gap-3">
@@ -142,6 +187,11 @@ export default function ProductDetailModal({
               </li>
             ))}
           </ul>
+          {product.hasDealerPrice && (
+            <p className="mt-4 text-xs leading-5 text-[#6A6258]">
+              {tx(content.dealerPriceNote, lang)}
+            </p>
+          )}
 
           <div className="mt-8 flex flex-col gap-3 border-t border-[#EADCCF]/70 pt-6 sm:flex-row">
             <button

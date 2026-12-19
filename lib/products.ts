@@ -4,20 +4,118 @@ export interface LocalizedText {
   en: string;
 }
 
+export type ProductCategory =
+  | 'home-appliances'
+  | 'air-fryer'
+  | 'corporate-gifts'
+  | 'kitchen-other'
+  | 'bathroom';
+
 export interface Product {
   number: string;
+  slug: string;
+  category: ProductCategory;
   name: LocalizedText;
+  description: LocalizedText;
+  price: LocalizedText;
   model?: string;
   label?: string;
-  image: string;
+  image?: string;
+  additionalImages?: string[];
+  hasDealerPrice?: boolean;
   hasCertificate: boolean;
   highlights: [LocalizedText, LocalizedText];
   specs: LocalizedText[];
 }
 
-export const products: Product[] = [
+type ProductEntry = Omit<Product, 'slug' | 'description' | 'price'> &
+  Partial<Pick<Product, 'slug' | 'description' | 'price'>>;
+
+interface AirFryerVariant {
+  model: string;
+  capacity: string;
+  power: string;
+  dimensions: string;
+  weight: string;
+  price: LocalizedText;
+}
+
+const airFryerVariants: AirFryerVariant[] = [
+  { model: 'GLA-3011', capacity: '4.0L', power: '1250W', dimensions: '32.3 × 32.3 × 35.5 cm', weight: '3.6 / 5 kg', price: { vi: '630.432đ', zh: '630,432 越南盾', en: 'VND 630,432' } },
+  { model: 'GLA-3011B', capacity: '4.0L', power: '1250W', dimensions: '32.3 × 32.3 × 35.5 cm', weight: '3.6 / 5 kg', price: { vi: '630.432đ', zh: '630,432 越南盾', en: 'VND 630,432' } },
+  { model: 'GLA-5011', capacity: '5.0L', power: '1250W', dimensions: '38 × 32.5 × 33.5 cm', weight: '3.6 / 5 kg', price: { vi: '644.640đ', zh: '644,640 越南盾', en: 'VND 644,640' } },
+  { model: 'GLA-5012', capacity: '5.0L', power: '1250W', dimensions: '38 × 32.5 × 33.5 cm', weight: '3.6 / 5 kg', price: { vi: '715.680đ', zh: '715,680 越南盾', en: 'VND 715,680' } },
+  { model: 'GLA-6011-D', capacity: '6.0L', power: '1500W', dimensions: '36.7 × 36.7 × 35.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '715.680đ - 781.984đ', zh: '715,680 - 781,984 越南盾', en: 'VND 715,680 - 781,984' } },
+  { model: 'GLA-6011B-D', capacity: '6.0L', power: '1500W', dimensions: '36.7 × 36.7 × 35.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '715.680đ - 781.984đ', zh: '715,680 - 781,984 越南盾', en: 'VND 715,680 - 781,984' } },
+  { model: 'GLA-6012-D', capacity: '6.0L', power: '1500W', dimensions: '36.7 × 36.7 × 35.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '715.680đ - 781.984đ', zh: '715,680 - 781,984 越南盾', en: 'VND 715,680 - 781,984' } },
+  { model: 'GLA-6012B-D', capacity: '6.0L', power: '1500W', dimensions: '36.7 × 36.7 × 35.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '715.680đ - 781.984đ', zh: '715,680 - 781,984 越南盾', en: 'VND 715,680 - 781,984' } },
+  { model: 'GLA-505', capacity: '7.0L', power: '1800W', dimensions: '38 × 38 × 41.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '912.224đ', zh: '912,224 越南盾', en: 'VND 912,224' } },
+  { model: 'GLA-506', capacity: '7.0L', power: '1800W', dimensions: '38 × 38 × 41.5 cm', weight: '4.7 / 5.7 kg', price: { vi: '978.528đ', zh: '978,528 越南盾', en: 'VND 978,528' } },
+];
+
+const airFryerProducts: ProductEntry[] = airFryerVariants.map((variant, index) => ({
+  number: `AF-${String(index + 1).padStart(2, '0')}`,
+  category: 'air-fryer',
+  name: {
+    vi: `Nồi chiên không dầu ${variant.model} ${variant.capacity}`,
+    zh: `${variant.model} ${variant.capacity} 空气炸锅`,
+    en: `${variant.capacity} Air Fryer ${variant.model}`,
+  },
+  model: variant.model,
+  image: `/images/products/noi-chien-khong-dau/air-fryer-${variant.model.toLowerCase()}.jpg`,
+  price: variant.price,
+  hasDealerPrice: true,
+  hasCertificate: false,
+  highlights: [
+    {
+      vi: `Dung tích ${variant.capacity} | Công suất ${variant.power}`,
+      zh: `容量 ${variant.capacity} | 功率 ${variant.power}`,
+      en: `${variant.capacity} capacity | ${variant.power} power`,
+    },
+    {
+      vi: `Giá đại lý tham khảo: ${variant.price.vi}`,
+      zh: `经销商参考价：${variant.price.zh}`,
+      en: `Indicative dealer price: ${variant.price.en}`,
+    },
+  ],
+  specs: [
+    {
+      vi: `Dung tích: ${variant.capacity} | Điện áp: 220V, 50Hz | Công suất: ${variant.power}`,
+      zh: `容量：${variant.capacity} | 电压：220V，50Hz | 功率：${variant.power}`,
+      en: `Capacity: ${variant.capacity} | Voltage: 220V, 50Hz | Power: ${variant.power}`,
+    },
+    {
+      vi: `Kích thước: ${variant.dimensions} | Trọng lượng: ${variant.weight}`,
+      zh: `尺寸：${variant.dimensions} | 重量：${variant.weight}`,
+      en: `Dimensions: ${variant.dimensions} | Weight: ${variant.weight}`,
+    },
+    {
+      vi: `Giá đại lý tham khảo: ${variant.price.vi}`,
+      zh: `经销商参考价：${variant.price.zh}`,
+      en: `Indicative dealer price: ${variant.price.en}`,
+    },
+  ],
+}));
+
+const contactPrice: LocalizedText = {
+  vi: 'Liên hệ',
+  zh: '请联系咨询',
+  en: 'Contact us',
+};
+
+function slugify(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+const productEntries: ProductEntry[] = [
   {
     number: '01',
+    category: 'home-appliances',
     label: 'LOẠI 1',
     name: {
       vi: 'Nồi Lẩu Điện Đa Năng',
@@ -42,6 +140,7 @@ export const products: Product[] = [
   },
   {
     number: '02',
+    category: 'home-appliances',
     name: { vi: 'Bếp từ đôi', zh: '双头电磁炉', en: 'Double Induction Cooktop' },
     model: 'YUNA 9526',
     image: '/images/products/02-bep-tu-doi-yuna-9526.png',
@@ -60,6 +159,7 @@ export const products: Product[] = [
   },
   {
     number: '03',
+    category: 'home-appliances',
     name: { vi: 'Bếp từ ba', zh: '三头电磁炉', en: 'Triple Induction Cooktop' },
     model: 'ALP-IM56-F',
     image: '/images/products/03-bep-tu-ba-alp-im56-f.png',
@@ -77,6 +177,7 @@ export const products: Product[] = [
   },
   {
     number: '04',
+    category: 'home-appliances',
     name: { vi: 'Nồi cơm điện Yuna', zh: 'Yuna 电饭煲', en: 'Yuna Rice Cooker' },
     model: 'JR-T705DL',
     image: '/images/products/04-noi-com-dien-yuna-jr-t705dl.png',
@@ -94,6 +195,7 @@ export const products: Product[] = [
   },
   {
     number: '05',
+    category: 'home-appliances',
     name: { vi: 'Nồi cơm điện cao tần', zh: 'IH 电饭煲', en: 'Induction Heating Rice Cooker' },
     model: 'BIH-30A',
     image: '/images/products/05-noi-com-dien-cao-tan-bih-30a.png',
@@ -112,6 +214,7 @@ export const products: Product[] = [
   },
   {
     number: '06',
+    category: 'home-appliances',
     name: { vi: 'Chảo inox 3 lớp YUNA', zh: 'YUNA 三层不锈钢煎锅', en: 'YUNA 3-Layer Stainless Steel Pan' },
     model: 'YUNA1439',
     image: '/images/products/06-chao-inox-3-lop-yuna1439.png',
@@ -128,6 +231,7 @@ export const products: Product[] = [
   },
   {
     number: '07',
+    category: 'home-appliances',
     name: { vi: 'Nồi cơm điện / Nồi đa năng YUNA', zh: 'YUNA 电饭煲 / 多功能锅', en: 'YUNA Rice Cooker / Multi-Cooker' },
     image: '/images/products/07-noi-com-dien-da-nang-yuna.png',
     hasCertificate: false,
@@ -143,6 +247,7 @@ export const products: Product[] = [
   },
   {
     number: '08',
+    category: 'home-appliances',
     name: { vi: 'Nồi Điện Mini YUNA Đa Năng', zh: 'YUNA 多功能迷你电锅', en: 'YUNA Multifunction Mini Electric Pot' },
     model: 'YUNA-NL6458',
     image: '/images/products/08-noi-dien-mini-yuna-nl6458.png',
@@ -159,6 +264,7 @@ export const products: Product[] = [
   },
   {
     number: '09',
+    category: 'home-appliances',
     name: { vi: 'Ấm Siêu Tốc 1.8L Thủy Tinh Đáy Inox Cao Cấp', zh: '1.8L 高级玻璃电热水壶（不锈钢底）', en: '1.8L Premium Glass Electric Kettle with Stainless Steel Base' },
     model: 'JR-T506',
     image: '/images/products/09-am-sieu-toc-thuy-tinh-jr-t506.png',
@@ -177,6 +283,7 @@ export const products: Product[] = [
   },
   {
     number: '10',
+    category: 'home-appliances',
     name: { vi: 'Ấm Đun Siêu Tốc Tự Ngắt 2 Lớp', zh: '双层自动断电电热水壶', en: 'Double-Wall Auto Shut-Off Electric Kettle' },
     model: 'JR-H208',
     image: '/images/products/10-am-dun-sieu-toc-2-lop-jr-h208.png',
@@ -193,6 +300,7 @@ export const products: Product[] = [
   },
   {
     number: '11',
+    category: 'home-appliances',
     name: { vi: 'Cốc Cafe Inox 304', zh: '304 不锈钢咖啡杯', en: '304 Stainless Steel Coffee Cup' },
     image: '/images/products/11-coc-cafe-inox-304.jpeg',
     hasCertificate: false,
@@ -206,6 +314,7 @@ export const products: Product[] = [
   },
   {
     number: '12',
+    category: 'home-appliances',
     name: { vi: 'Quạt Tích Điện Kẹp Bàn Mini YUNA 5 Mức Độ', zh: 'YUNA 五档迷你夹式充电风扇', en: 'YUNA 5-Speed Mini Clip-On Rechargeable Fan' },
     image: '/images/products/12-quat-tich-dien-kep-ban-yuna.png',
     hasCertificate: false,
@@ -220,6 +329,7 @@ export const products: Product[] = [
   },
   {
     number: '13',
+    category: 'home-appliances',
     name: { vi: 'Quạt Tích Điện Đeo Cổ Không Cánh', zh: '无叶挂脖充电风扇', en: 'Bladeless Rechargeable Neck Fan' },
     image: '/images/products/13-quat-tich-dien-deo-co.png',
     hasCertificate: false,
@@ -236,6 +346,7 @@ export const products: Product[] = [
   },
   {
     number: '14',
+    category: 'home-appliances',
     name: { vi: 'Quạt cầm tay mini DOMORA tốc độ cao', zh: 'DOMORA 高速迷你手持风扇', en: 'DOMORA High-Speed Mini Handheld Fan' },
     image: '/images/products/14-quat-cam-tay-mini-domora.png',
     hasCertificate: false,
@@ -251,6 +362,7 @@ export const products: Product[] = [
   },
   {
     number: '15',
+    category: 'home-appliances',
     name: { vi: 'Set Cốc Sứ Kèm Hộp Quà Cao Cấp', zh: '高级陶瓷杯礼盒套装', en: 'Premium Ceramic Cup Gift Set' },
     image: '/images/products/15-set-coc-su-hop-qua.png',
     hasCertificate: false,
@@ -265,6 +377,7 @@ export const products: Product[] = [
   },
   {
     number: '16',
+    category: 'home-appliances',
     name: { vi: 'Thớt Gỗ Xà Cừ Tự Nhiên', zh: '天然非洲楝木砧板', en: 'Natural Mahogany Cutting Board' },
     image: '/images/products/16-thot-go-xa-cu.png',
     hasCertificate: false,
@@ -277,4 +390,418 @@ export const products: Product[] = [
       { vi: 'Kích thước: Đường kính 26 ± 2.5 cm (khoảng 25 – 26 cm), độ dày 2.5 cm', zh: '尺寸：直径 26 ± 2.5 cm（约 25–26 cm），厚度 2.5 cm', en: 'Dimensions: 26 ± 2.5 cm diameter (approximately 25–26 cm), 2.5 cm thick' },
     ],
   },
+  ...airFryerProducts,
+  {
+    number: 'CG-01',
+    category: 'corporate-gifts',
+    name: { vi: 'Bộ Quà Tặng Sổ Da & Bút Ký', zh: '皮面笔记本与签字笔礼盒', en: 'Leather Notebook and Pen Gift Set' },
+    model: 'BO2-102-M13',
+    image: '/images/products/gift-bo2-102-m13.png',
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Màu xanh navy | Hộp và túi quà đồng bộ', zh: '海军蓝 | 配套礼盒与礼袋', en: 'Navy blue | Matching gift box and bag' },
+      { vi: 'Sổ da, bút ký kim loại và ngòi thay thế', zh: '皮面笔记本、金属签字笔及替换笔芯', en: 'Leather notebook, metal pen, and spare refill' },
+    ],
+    specs: [
+      { vi: 'Màu sắc: Xanh Navy', zh: '颜色：海军蓝', en: 'Color: Navy blue' },
+      { vi: 'Kích thước hộp quà: 255 × 245 mm | Túi giấy: 258 × 285 mm', zh: '礼盒尺寸：255 × 245 mm | 纸袋：258 × 285 mm', en: 'Gift box: 255 × 245 mm | Paper bag: 258 × 285 mm' },
+      { vi: 'Gồm: 1 sổ da gáy còng kẻ chéo, 1 bút ký kim loại, 1 ngòi bút thay thế, hộp và túi quà đồng bộ', zh: '包含：斜纹活页皮面笔记本 1 本、金属签字笔 1 支、替换笔芯 1 支、配套礼盒和礼袋', en: 'Includes: 1 cross-textured ring-bound leather notebook, 1 metal pen, 1 spare refill, matching gift box and bag' },
+    ],
+  },
+  {
+    number: 'CG-02',
+    category: 'corporate-gifts',
+    name: { vi: 'Bộ Quà Tặng Sổ & Bút Xám Xanh Pastel', zh: '灰蓝粉彩笔记本与签字笔礼盒', en: 'Pastel Blue-Gray Notebook and Pen Gift Set' },
+    image: '/images/products/gift-blue-set.png',
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Sổ xám sọc chéo phối xanh dương nhạt', zh: '灰色斜纹笔记本搭配浅蓝色', en: 'Gray cross-textured notebook with light blue accents' },
+      { vi: 'Hộp cứng xanh navy, kèm ngòi bút thay thế', zh: '海军蓝硬盒，附替换笔芯', en: 'Navy hard box with a spare pen refill' },
+    ],
+    specs: [
+      { vi: 'Màu sắc: Xám sọc chéo phối xanh dương nhạt', zh: '颜色：灰色斜纹搭配浅蓝色', en: 'Color: Gray cross-texture with light blue accents' },
+      { vi: 'Gồm: 1 sổ da, 1 bút ký, 1 ngòi bút thay thế trong hộp cứng xanh navy', zh: '包含：皮面笔记本 1 本、签字笔 1 支、替换笔芯 1 支，装于海军蓝硬盒', en: 'Includes: 1 leather notebook, 1 pen, and 1 spare refill in a navy hard box' },
+    ],
+  },
+  {
+    number: 'CG-03',
+    category: 'corporate-gifts',
+    name: { vi: 'Bộ Quà Tặng 4 Món Cao Cấp', zh: '四件套高档礼品套装', en: 'Premium Four-Piece Gift Set' },
+    image: '/images/products/gift-4-items.png',
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Bộ 4 món màu xanh navy', zh: '海军蓝四件套', en: 'Four-piece set in navy blue' },
+      { vi: 'Có thể khắc tên hoặc logo theo yêu cầu', zh: '可按需刻印姓名或标志', en: 'Name or logo engraving available on request' },
+    ],
+    specs: [
+      { vi: 'Màu sắc: Xanh Navy', zh: '颜色：海军蓝', en: 'Color: Navy blue' },
+      { vi: 'Gồm: 1 bình giữ nhiệt, 1 bút ký, 1 sổ da, 1 ô gấp gọn, hộp và túi quà cao cấp', zh: '包含：保温杯 1 个、签字笔 1 支、皮面笔记本 1 本、折叠伞 1 把、高档礼盒和礼袋', en: 'Includes: 1 insulated bottle, 1 pen, 1 leather notebook, 1 compact folding umbrella, premium gift box and bag' },
+      { vi: 'Hỗ trợ khắc tên hoặc logo theo yêu cầu', zh: '可按需刻印姓名或标志', en: 'Name or logo engraving available on request' },
+    ],
+  },
+  {
+    number: 'CG-04',
+    category: 'corporate-gifts',
+    name: { vi: 'Bộ Quà Tặng 3 Món Đỏ Đô', zh: '酒红色三件套礼品', en: 'Burgundy Three-Piece Gift Set' },
+    image: '/images/products/gift-red-cup.png',
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Đỏ đô phối trắng', zh: '酒红色搭配白色', en: 'Burgundy with white accents' },
+      { vi: 'Có thể khắc tên hoặc lời chúc', zh: '可刻印姓名或祝福语', en: 'Name or message engraving available' },
+    ],
+    specs: [
+      { vi: 'Màu sắc: Đỏ đô phối trắng', zh: '颜色：酒红色搭配白色', en: 'Color: Burgundy with white accents' },
+      { vi: 'Gồm: 1 sổ da khóa nam châm, 1 bút ký kim loại, 1 cốc giữ nhiệt có nắp', zh: '包含：磁吸扣皮面笔记本 1 本、金属签字笔 1 支、带盖保温杯 1 个', en: 'Includes: 1 magnetic-closure leather notebook, 1 metal pen, and 1 lidded insulated cup' },
+      { vi: 'Hỗ trợ khắc tên hoặc lời chúc theo yêu cầu', zh: '可按需刻印姓名或祝福语', en: 'Name or message engraving available on request' },
+    ],
+  },
+  {
+    number: 'CG-05',
+    category: 'corporate-gifts',
+    name: { vi: 'Bộ Quà Tặng 3 Món Xanh Ngọc', zh: '薄荷绿三件套礼品', en: 'Jade Green Three-Piece Gift Set' },
+    image: '/images/products/gift-green-thermos.png',
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Xanh ngọc pastel', zh: '薄荷绿粉彩色', en: 'Pastel jade green' },
+      { vi: 'Hộp cứng cao cấp đồng bộ', zh: '配套高档硬盒', en: 'Matching premium hard box' },
+    ],
+    specs: [
+      { vi: 'Màu sắc: Xanh ngọc pastel', zh: '颜色：薄荷绿粉彩色', en: 'Color: Pastel jade green' },
+      { vi: 'Gồm: 1 sổ da khâu viền khóa kim loại, 1 bút ký đồng bộ, 1 bình giữ nhiệt inox, hộp cứng cao cấp', zh: '包含：金属扣包边缝线皮面笔记本 1 本、配套签字笔 1 支、不锈钢保温瓶 1 个、高档硬盒', en: 'Includes: 1 stitched-edge leather notebook with metal clasp, 1 matching pen, 1 stainless-steel insulated bottle, premium hard box' },
+    ],
+  },
+  {
+    number: 'KO-01',
+    category: 'kitchen-other',
+    name: { vi: 'Bếp từ đơn, đôi và ba', zh: '单头、双头及三头电磁炉', en: 'Single, Double, and Triple Induction Cooktops' },
+    model: 'ALP-102S, ALP-107A, ALP-106, ALP-156, ALP-132, ALP-133B, ALP-IM53-F, ALP-IM56-F, HS0T1, IS20-T01, LY-T52, LY-A16, LY-DS5 PLUS, LY-DS19, LY-TS1',
+    image: '/images/products/thiet-bi-gia-dung/gia-dung-p02-03.jpg',
+    additionalImages: [
+      '/images/products/thiet-bi-gia-dung/gia-dung-p03-02.jpg',
+      '/images/products/thiet-bi-gia-dung/gia-dung-p04-01.jpg',
+      '/images/products/thiet-bi-gia-dung/gia-dung-p04-03.jpg',
+      '/images/products/thiet-bi-gia-dung/gia-dung-p04-04.jpg',
+    ],
+    price: { vi: '416.080đ - 4.243.440đ', zh: '416,080 - 4,243,440 越南盾', en: 'VND 416,080 - 4,243,440' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Công suất 1350W - 5800W', zh: '功率 1350W - 5800W', en: 'Power range: 1350W - 5800W' },
+      { vi: 'Giá đại lý từ 416.080đ', zh: '经销商参考价 416,080 越南盾起', en: 'Indicative dealer prices from VND 416,080' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: ALP-102S, ALP-107A, ALP-106, ALP-156, ALP-132, ALP-133B, ALP-IM53-F, ALP-IM56-F, HS0T1, IS20-T01, LY-T52, LY-A16, LY-DS5 PLUS, LY-DS19, LY-TS1', zh: '型号：ALP-102S、ALP-107A、ALP-106、ALP-156、ALP-132、ALP-133B、ALP-IM53-F、ALP-IM56-F、HS0T1、IS20-T01、LY-T52、LY-A16、LY-DS5 PLUS、LY-DS19、LY-TS1', en: 'Models: ALP-102S, ALP-107A, ALP-106, ALP-156, ALP-132, ALP-133B, ALP-IM53-F, ALP-IM56-F, HS0T1, IS20-T01, LY-T52, LY-A16, LY-DS5 PLUS, LY-DS19, LY-TS1' },
+      { vi: 'Công suất: 1350W - 5800W', zh: '功率：1350W - 5800W', en: 'Power: 1350W - 5800W' },
+      { vi: 'Giá đại lý tham khảo: 416.080đ - 4.243.440đ', zh: '经销商参考价：416,080 - 4,243,440 越南盾', en: 'Indicative dealer prices: VND 416,080 - 4,243,440' },
+    ],
+  },
+  {
+    number: 'KO-02',
+    category: 'kitchen-other',
+    name: { vi: 'Máy hút mùi', zh: '抽油烟机', en: 'Range Hoods' },
+    model: 'KZ4, KC, KN3, ki2-1',
+    image: '/images/products/KO-02-may-hut-mui.jpg',
+    price: { vi: '2.769.008đ - 3.275.760đ', zh: '2,769,008 - 3,275,760 越南盾', en: 'VND 2,769,008 - 3,275,760' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: '4 dòng máy hút mùi', zh: '4 款抽油烟机', en: 'Four range hood models' },
+      { vi: 'Giá đại lý từ 2.769.008đ', zh: '经销商参考价 2,769,008 越南盾起', en: 'Indicative dealer prices from VND 2,769,008' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: KZ4, KC, KN3, ki2-1', zh: '型号：KZ4、KC、KN3、ki2-1', en: 'Models: KZ4, KC, KN3, ki2-1' },
+      { vi: 'Giá đại lý tham khảo: 2.769.008đ - 3.275.760đ', zh: '经销商参考价：2,769,008 - 3,275,760 越南盾', en: 'Indicative dealer prices: VND 2,769,008 - 3,275,760' },
+    ],
+  },
+  {
+    number: 'KO-03',
+    category: 'kitchen-other',
+    name: { vi: 'Lò nướng', zh: '电烤箱', en: 'Ovens' },
+    model: 'JK09A01 9L, JK16A01 16L, JK25A01 25L, JK48A01 48L',
+    image: '/images/products/thiet-bi-gia-dung/gia-dung-p06-02.jpg',
+    additionalImages: [
+      '/images/products/thiet-bi-gia-dung/gia-dung-p06-06.jpg',
+      '/images/products/thiet-bi-gia-dung/gia-dung-p07-01.jpg',
+    ],
+    price: { vi: '396.192đ - 915.440đ', zh: '396,192 - 915,440 越南盾', en: 'VND 396,192 - 915,440' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dung tích 9L - 48L | Công suất 650W - 2000W', zh: '容量 9L - 48L | 功率 650W - 2000W', en: 'Capacity: 9L - 48L | Power: 650W - 2000W' },
+      { vi: 'Giá đại lý từ 396.192đ', zh: '经销商参考价 396,192 越南盾起', en: 'Indicative dealer prices from VND 396,192' },
+    ],
+    specs: [
+      { vi: 'Model và dung tích: JK09A01 9L, JK16A01 16L, JK25A01 25L, JK48A01 48L', zh: '型号与容量：JK09A01 9L、JK16A01 16L、JK25A01 25L、JK48A01 48L', en: 'Models and capacity: JK09A01 9L, JK16A01 16L, JK25A01 25L, JK48A01 48L' },
+      { vi: 'Công suất: 650W - 2000W | Hẹn giờ: 30 - 60 phút', zh: '功率：650W - 2000W | 定时：30 - 60 分钟', en: 'Power: 650W - 2000W | Timer: 30 - 60 minutes' },
+      { vi: 'Giá đại lý tham khảo: 396.192đ - 915.440đ', zh: '经销商参考价：396,192 - 915,440 越南盾', en: 'Indicative dealer prices: VND 396,192 - 915,440' },
+    ],
+  },
+  {
+    number: 'KO-04',
+    category: 'kitchen-other',
+    name: { vi: 'Ấm siêu tốc 1.8L', zh: '1.8L 电热水壶', en: '1.8L Electric Kettles' },
+    model: 'jr-bh2, jr-j505, jr-j4, jr-h208, JR-J5',
+    image: '/images/products/thiet-bi-gia-dung/gia-dung-p07-04.jpg',
+    additionalImages: ['/images/products/thiet-bi-gia-dung/gia-dung-p07-07.jpg'],
+    price: { vi: '105.776đ - 179.184đ', zh: '105,776 - 179,184 越南盾', en: 'VND 105,776 - 179,184' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dung tích 1.8L', zh: '容量 1.8L', en: '1.8L capacity' },
+      { vi: 'Giá đại lý từ 105.776đ', zh: '经销商参考价 105,776 越南盾起', en: 'Indicative dealer prices from VND 105,776' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: jr-bh2, jr-j505, jr-j4, jr-h208, JR-J5 | Dung tích: 1.8L', zh: '型号：jr-bh2、jr-j505、jr-j4、jr-h208、JR-J5 | 容量：1.8L', en: 'Models: jr-bh2, jr-j505, jr-j4, jr-h208, JR-J5 | Capacity: 1.8L' },
+      { vi: 'Giá đại lý tham khảo: 105.776đ - 179.184đ', zh: '经销商参考价：105,776 - 179,184 越南盾', en: 'Indicative dealer prices: VND 105,776 - 179,184' },
+    ],
+  },
+  {
+    number: 'KO-05',
+    category: 'kitchen-other',
+    name: { vi: 'Nồi cơm điện 1.8L', zh: '1.8L 电饭煲', en: '1.8L Rice Cookers' },
+    model: 'jr-704DL, jr-705DL, JR-706DL, Yuna 001, Yuna 002',
+    image: '/images/products/thiet-bi-gia-dung/gia-dung-p08-01.jpg',
+    additionalImages: ['/images/products/thiet-bi-gia-dung/gia-dung-p08-02.jpg'],
+    price: { vi: '265.488đ - 561.488đ', zh: '265,488 - 561,488 越南盾', en: 'VND 265,488 - 561,488' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dung tích 1.8L', zh: '容量 1.8L', en: '1.8L capacity' },
+      { vi: 'Giá đại lý từ 265.488đ', zh: '经销商参考价 265,488 越南盾起', en: 'Indicative dealer prices from VND 265,488' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: jr-704DL, jr-705DL, JR-706DL, Yuna 001, Yuna 002 | Dung tích: 1.8L', zh: '型号：jr-704DL、jr-705DL、JR-706DL、Yuna 001、Yuna 002 | 容量：1.8L', en: 'Models: jr-704DL, jr-705DL, JR-706DL, Yuna 001, Yuna 002 | Capacity: 1.8L' },
+      { vi: 'Giá đại lý tham khảo: 265.488đ - 561.488đ', zh: '经销商参考价：265,488 - 561,488 越南盾', en: 'Indicative dealer prices: VND 265,488 - 561,488' },
+    ],
+  },
+  {
+    number: 'KO-06',
+    category: 'kitchen-other',
+    name: { vi: 'Bộ nồi nhà bếp Inox 201', zh: '201 不锈钢锅具套装', en: '201 Stainless Steel Cookware Sets' },
+    model: 'L009, C026, C022, G020, G666, Y001',
+    image: '/images/products/KO-06-bo-noi-inox-201.jpg',
+    price: { vi: '140.294đ - 791.274đ', zh: '140,294 - 791,274 越南盾', en: 'VND 140,294 - 791,274' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: '6 dòng bộ nồi Inox 201', zh: '6 款 201 不锈钢锅具套装', en: 'Six 201 stainless-steel cookware sets' },
+      { vi: 'Giá đại lý từ 140.294đ', zh: '经销商参考价 140,294 越南盾起', en: 'Indicative dealer prices from VND 140,294' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: L009, C026, C022, G020, G666, Y001 | Chất liệu: Inox 201', zh: '型号：L009、C026、C022、G020、G666、Y001 | 材质：201 不锈钢', en: 'Models: L009, C026, C022, G020, G666, Y001 | Material: 201 stainless steel' },
+      { vi: 'Giá đại lý tham khảo: 140.294đ - 791.274đ', zh: '经销商参考价：140,294 - 791,274 越南盾', en: 'Indicative dealer prices: VND 140,294 - 791,274' },
+    ],
+  },
+  {
+    number: 'KO-07',
+    category: 'kitchen-other',
+    name: { vi: 'Chậu rửa chén Đen / Bạc', zh: '黑色 / 银色厨房水槽', en: 'Black / Silver Kitchen Sinks' },
+    model: 'HR6545, HR7545, WR7545, HF7545, SF7545, LR6845, LR7545',
+    image: '/images/products/KO-07-chau-rua-chen.jpg',
+    price: { vi: '1.087.728đ - 2.399.600đ', zh: '1,087,728 - 2,399,600 越南盾', en: 'VND 1,087,728 - 2,399,600' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: '7 mẫu chậu rửa chén', zh: '7 款厨房水槽', en: 'Seven kitchen sink models' },
+      { vi: 'Giá đại lý từ 1.087.728đ', zh: '经销商参考价 1,087,728 越南盾起', en: 'Indicative dealer prices from VND 1,087,728' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: HR6545, HR7545, WR7545, HF7545, SF7545, LR6845, LR7545', zh: '型号：HR6545、HR7545、WR7545、HF7545、SF7545、LR6845、LR7545', en: 'Models: HR6545, HR7545, WR7545, HF7545, SF7545, LR6845, LR7545' },
+      { vi: 'Màu sắc: Đen / Bạc', zh: '颜色：黑色 / 银色', en: 'Colors: Black / Silver' },
+      { vi: 'Giá đại lý tham khảo: 1.087.728đ - 2.399.600đ', zh: '经销商参考价：1,087,728 - 2,399,600 越南盾', en: 'Indicative dealer prices: VND 1,087,728 - 2,399,600' },
+    ],
+  },
+  {
+    number: 'KO-08',
+    category: 'kitchen-other',
+    name: { vi: 'Hộp đựng thực phẩm thủy tinh borosilicate', zh: '硼硅玻璃食品保鲜盒', en: 'Borosilicate Glass Food Containers' },
+    model: 'LHB-HL, LHB-HS, LHB-HR',
+    image: '/images/products/thiet-bi-gia-dung/gia-dung-p11-07.jpg',
+    additionalImages: ['/images/products/thiet-bi-gia-dung/gia-dung-p12-03.jpg'],
+    price: { vi: '28.645đ - 96.536đ', zh: '28,645 - 96,536 越南盾', en: 'VND 28,645 - 96,536' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dung tích 320ml - 2260ml', zh: '容量 320ml - 2260ml', en: 'Capacity: 320ml - 2260ml' },
+      { vi: 'Giá đại lý từ 28.645đ', zh: '经销商参考价 28,645 越南盾起', en: 'Indicative dealer prices from VND 28,645' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: LHB-HL, LHB-HS, LHB-HR | Dung tích: 320ml - 2260ml', zh: '型号：LHB-HL、LHB-HS、LHB-HR | 容量：320ml - 2260ml', en: 'Models: LHB-HL, LHB-HS, LHB-HR | Capacity: 320ml - 2260ml' },
+      { vi: 'Chất liệu: Thủy tinh borosilicate', zh: '材质：硼硅玻璃', en: 'Material: Borosilicate glass' },
+      { vi: 'Giá đại lý tham khảo: 28.645đ - 96.536đ', zh: '经销商参考价：28,645 - 96,536 越南盾', en: 'Indicative dealer prices: VND 28,645 - 96,536' },
+    ],
+  },
+  {
+    number: 'KO-09',
+    category: 'kitchen-other',
+    name: { vi: 'Máy lọc nước RO & Cây nước nóng lạnh', zh: 'RO 净水器与冷热饮水机', en: 'RO Water Purifiers and Hot/Cold Water Dispensers' },
+    model: 'GSK-S7, GSK-K7, GSK-K9, SSK CSL, Bút đo TDS, Lõi RO',
+    image: '/images/products/KO-09-may-loc-nuoc-ro.jpg',
+    price: { vi: '39.000đ - 4.146.000đ', zh: '39,000 - 4,146,000 越南盾', en: 'VND 39,000 - 4,146,000' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Máy lọc RO, cây nước, bút đo TDS và lõi lọc', zh: 'RO 净水器、饮水机、TDS 测试笔及滤芯', en: 'RO purifiers, dispensers, TDS meters, and filters' },
+      { vi: 'Giá đại lý từ 39.000đ', zh: '经销商参考价 39,000 越南盾起', en: 'Indicative dealer prices from VND 39,000' },
+    ],
+    specs: [
+      { vi: 'Danh mục: GSK-S7, GSK-K7, GSK-K9, SSK CSL, bút đo TDS, lõi RO', zh: '产品：GSK-S7、GSK-K7、GSK-K9、SSK CSL、TDS 测试笔、RO 滤芯', en: 'Range: GSK-S7, GSK-K7, GSK-K9, SSK CSL, TDS meter, RO filters' },
+      { vi: 'Giá đại lý tham khảo: 39.000đ - 4.146.000đ', zh: '经销商参考价：39,000 - 4,146,000 越南盾', en: 'Indicative dealer prices: VND 39,000 - 4,146,000' },
+    ],
+  },
+  {
+    number: 'KO-10',
+    category: 'kitchen-other',
+    name: { vi: 'Quạt trần DC & Két sắt', zh: '直流吊扇与保险箱', en: 'DC Ceiling Fans and Safes' },
+    model: 'DC228-54", DC128L-54", DC168-54", SDC-60", BMT85, BMT36, BMT86',
+    image: '/images/products/KO-10-quat-tran-dc.jpg',
+    additionalImages: ['/images/products/KO-10-ket-sat.jpg'],
+    price: { vi: '798.880đ - 5.291.200đ', zh: '798,880 - 5,291,200 越南盾', en: 'VND 798,880 - 5,291,200' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dòng quạt trần DC và két sắt', zh: '直流吊扇与保险箱系列', en: 'DC ceiling fan and safe range' },
+      { vi: 'Giá đại lý từ 798.880đ', zh: '经销商参考价 798,880 越南盾起', en: 'Indicative dealer prices from VND 798,880' },
+    ],
+    specs: [
+      { vi: 'Quạt trần: DC228-54", DC128L-54", DC168-54", SDC-60" | Két sắt: BMT85, BMT36, BMT86', zh: '吊扇：DC228-54"、DC128L-54"、DC168-54"、SDC-60" | 保险箱：BMT85、BMT36、BMT86', en: 'Ceiling fans: DC228-54", DC128L-54", DC168-54", SDC-60" | Safes: BMT85, BMT36, BMT86' },
+      { vi: 'Giá đại lý tham khảo: 798.880đ - 5.291.200đ', zh: '经销商参考价：798,880 - 5,291,200 越南盾', en: 'Indicative dealer prices: VND 798,880 - 5,291,200' },
+    ],
+  },
+  {
+    number: 'BA-01',
+    category: 'bathroom',
+    name: { vi: 'Bồn cầu liền khối', zh: '连体马桶', en: 'One-Piece Toilets' },
+    model: '130, 127, 123, 126, 091, 088, 9221, 9220, 9210, 9206, 9186, 893, 829, 899x, 892, 890, 822, LE6384, 871, 8012AE, 8012AB, TM914, TM910, TM41, TM1981, TM1913',
+    image: '/images/products/BA-01-bon-cau-lien-khoi.jpg',
+    price: { vi: '1.336.800đ - 2.742.240đ', zh: '1,336,800 - 2,742,240 越南盾', en: 'VND 1,336,800 - 2,742,240' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: '26 mã bồn cầu liền khối', zh: '26 款连体马桶', en: '26 one-piece toilet models' },
+      { vi: 'Giá đại lý từ 1.336.800đ', zh: '经销商参考价 1,336,800 越南盾起', en: 'Indicative dealer prices from VND 1,336,800' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: 130, 127, 123, 126, 091, 088, 9221, 9220, 9210, 9206, 9186, 893, 829, 899x, 892, 890, 822, LE6384, 871, 8012AE, 8012AB, TM914, TM910, TM41, TM1981, TM1913', zh: '型号：130、127、123、126、091、088、9221、9220、9210、9206、9186、893、829、899x、892、890、822、LE6384、871、8012AE、8012AB、TM914、TM910、TM41、TM1981、TM1913', en: 'Models: 130, 127, 123, 126, 091, 088, 9221, 9220, 9210, 9206, 9186, 893, 829, 899x, 892, 890, 822, LE6384, 871, 8012AE, 8012AB, TM914, TM910, TM41, TM1981, TM1913' },
+      { vi: 'Giá đại lý tham khảo: 1.336.800đ - 2.742.240đ', zh: '经销商参考价：1,336,800 - 2,742,240 越南盾', en: 'Indicative dealer prices: VND 1,336,800 - 2,742,240' },
+    ],
+  },
+  {
+    number: 'BA-02',
+    category: 'bathroom',
+    name: { vi: 'Tủ PVC, tủ nhôm và chậu gốm', zh: 'PVC 浴室柜、铝柜与陶瓷盆', en: 'PVC Cabinets, Aluminum Cabinets, and Ceramic Basins' },
+    model: 'C8020, 1199D, 1190A, X803, 3004',
+    image: '/images/products/thiet-bi-nha-tam/nha-tam-p10-06.png',
+    additionalImages: [
+      '/images/products/thiet-bi-nha-tam/nha-tam-p10-07.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p11-06.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p11-09.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p12-08.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p12-09.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p12-10.png',
+    ],
+    price: { vi: '991.200đ - 2.235.360đ', zh: '991,200 - 2,235,360 越南盾', en: 'VND 991,200 - 2,235,360' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Kích thước 60 - 100cm', zh: '尺寸 60 - 100cm', en: 'Sizes: 60 - 100cm' },
+      { vi: 'Giá đại lý từ 991.200đ', zh: '经销商参考价 991,200 越南盾起', en: 'Indicative dealer prices from VND 991,200' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: C8020, 1199D, 1190A, X803, 3004 | Kích thước: 60 - 100cm', zh: '型号：C8020、1199D、1190A、X803、3004 | 尺寸：60 - 100cm', en: 'Models: C8020, 1199D, 1190A, X803, 3004 | Sizes: 60 - 100cm' },
+      { vi: 'Danh mục: Tủ PVC, tủ nhôm và chậu gốm', zh: '类别：PVC 浴室柜、铝柜与陶瓷盆', en: 'Range: PVC cabinets, aluminum cabinets, and ceramic basins' },
+      { vi: 'Giá đại lý tham khảo: 991.200đ - 2.235.360đ', zh: '经销商参考价：991,200 - 2,235,360 越南盾', en: 'Indicative dealer prices: VND 991,200 - 2,235,360' },
+    ],
+  },
+  {
+    number: 'BA-03',
+    category: 'bathroom',
+    name: { vi: 'Lavabo, chậu đá và gương LED 3 màu', zh: '洗手盆、岩板盆与三色 LED 镜', en: 'Basins, Stone Sinks, and Three-Color LED Mirrors' },
+    model: 'KL-Y001, KL-Y003, KL-Y005, Y031-N-1, Y005-1, Y006-1, Y003-Y-2, Y001-N-5/3/2',
+    image: '/images/products/thiet-bi-nha-tam/nha-tam-p11-02.png',
+    additionalImages: [
+      '/images/products/thiet-bi-nha-tam/nha-tam-p11-04.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p11-08.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p11-11.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p12-11.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p12-12.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p14-08.png',
+      '/images/products/thiet-bi-nha-tam/nha-tam-p14-09.png',
+    ],
+    price: { vi: '1.290.720đ - 2.373.600đ', zh: '1,290,720 - 2,373,600 越南盾', en: 'VND 1,290,720 - 2,373,600' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Lavabo, chậu đá và gương LED', zh: '洗手盆、岩板盆与 LED 镜', en: 'Basins, stone sinks, and LED mirrors' },
+      { vi: 'Giá đại lý từ 1.290.720đ', zh: '经销商参考价 1,290,720 越南盾起', en: 'Indicative dealer prices from VND 1,290,720' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: KL-Y001, KL-Y003, KL-Y005, Y031-N-1, Y005-1, Y006-1, Y003-Y-2, Y001-N-5/3/2', zh: '型号：KL-Y001、KL-Y003、KL-Y005、Y031-N-1、Y005-1、Y006-1、Y003-Y-2、Y001-N-5/3/2', en: 'Models: KL-Y001, KL-Y003, KL-Y005, Y031-N-1, Y005-1, Y006-1, Y003-Y-2, Y001-N-5/3/2' },
+      { vi: 'Gương LED hỗ trợ 3 màu', zh: 'LED 镜支持三种灯光颜色', en: 'LED mirrors with three light colors' },
+      { vi: 'Giá đại lý tham khảo: 1.290.720đ - 2.373.600đ', zh: '经销商参考价：1,290,720 - 2,373,600 越南盾', en: 'Indicative dealer prices: VND 1,290,720 - 2,373,600' },
+    ],
+  },
+  {
+    number: 'BA-04',
+    category: 'bathroom',
+    name: { vi: 'Bình nóng lạnh', zh: '热水器', en: 'Water Heaters' },
+    model: 'DXIJ-15ED, DXIL-30ED, DXSC-30V, Y8A2-D, KC, Y6U, Y8B-D, CR, CU',
+    image: '/images/products/BA-04-binh-nong-lanh.jpg',
+    price: { vi: '1.181.600đ - 2.496.160đ', zh: '1,181,600 - 2,496,160 越南盾', en: 'VND 1,181,600 - 2,496,160' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Dung tích 6L - 100L', zh: '容量 6L - 100L', en: 'Capacity: 6L - 100L' },
+      { vi: 'Giá đại lý từ 1.181.600đ', zh: '经销商参考价 1,181,600 越南盾起', en: 'Indicative dealer prices from VND 1,181,600' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: DXIJ-15ED, DXIL-30ED, DXSC-30V, Y8A2-D, KC, Y6U, Y8B-D, CR, CU', zh: '型号：DXIJ-15ED、DXIL-30ED、DXSC-30V、Y8A2-D、KC、Y6U、Y8B-D、CR、CU', en: 'Models: DXIJ-15ED, DXIL-30ED, DXSC-30V, Y8A2-D, KC, Y6U, Y8B-D, CR, CU' },
+      { vi: 'Dung tích trong danh mục: 6L - 100L', zh: '目录容量：6L - 100L', en: 'Catalog capacity range: 6L - 100L' },
+      { vi: 'Giá đại lý tham khảo: 1.181.600đ - 2.496.160đ', zh: '经销商参考价：1,181,600 - 2,496,160 越南盾', en: 'Indicative dealer prices: VND 1,181,600 - 2,496,160' },
+    ],
+  },
+  {
+    number: 'BA-05',
+    category: 'bathroom',
+    name: { vi: 'Sen cây', zh: '花洒套装', en: 'Shower Systems' },
+    model: 'JH-S698, YJ-003LSH, JH-S001, XY-018LSH, YJ-001LSH, TLY-011-BL, ZJ-013, JH-S700, PZ-008GR, XY-017LSH, HFW-005LSH, SF-002SS, JM-HM02, JH-JY02',
+    image: '/images/products/BA-05-sen-cay.jpg',
+    price: { vi: '432.467đ - 1.603.923đ', zh: '432,467 - 1,603,923 越南盾', en: 'VND 432,467 - 1,603,923' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: '14 mẫu sen cây', zh: '14 款花洒套装', en: '14 shower system models' },
+      { vi: 'Giá đại lý từ 432.467đ', zh: '经销商参考价 432,467 越南盾起', en: 'Indicative dealer prices from VND 432,467' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: JH-S698, YJ-003LSH, JH-S001, XY-018LSH, YJ-001LSH, TLY-011-BL, ZJ-013, JH-S700, PZ-008GR, XY-017LSH, HFW-005LSH, SF-002SS, JM-HM02, JH-JY02', zh: '型号：JH-S698、YJ-003LSH、JH-S001、XY-018LSH、YJ-001LSH、TLY-011-BL、ZJ-013、JH-S700、PZ-008GR、XY-017LSH、HFW-005LSH、SF-002SS、JM-HM02、JH-JY02', en: 'Models: JH-S698, YJ-003LSH, JH-S001, XY-018LSH, YJ-001LSH, TLY-011-BL, ZJ-013, JH-S700, PZ-008GR, XY-017LSH, HFW-005LSH, SF-002SS, JM-HM02, JH-JY02' },
+      { vi: 'Giá đại lý tham khảo: 432.467đ - 1.603.923đ', zh: '经销商参考价：432,467 - 1,603,923 越南盾', en: 'Indicative dealer prices: VND 432,467 - 1,603,923' },
+    ],
+  },
+  {
+    number: 'BA-06',
+    category: 'bathroom',
+    name: { vi: 'Vòi nước', zh: '水龙头', en: 'Faucets' },
+    model: '66132, 66162, 98061, 86810, JH-0145, JH-698, JH-0125, JH-0134, JH-0135, JH-0124, JH-86811, YS-C01, JH-87021, YS-K02, 66022-10, 8232X',
+    image: '/images/products/BA-06-voi-nuoc.jpg',
+    price: { vi: '193.469đ - 602.480đ', zh: '193,469 - 602,480 越南盾', en: 'VND 193,469 - 602,480' },
+    hasDealerPrice: true,
+    hasCertificate: false,
+    highlights: [
+      { vi: 'Chất liệu kẽm, Inox 304/201 và Crom', zh: '材质包括锌合金、304/201 不锈钢及铬', en: 'Zinc alloy, 304/201 stainless steel, and chrome options' },
+      { vi: 'Giá đại lý từ 193.469đ', zh: '经销商参考价 193,469 越南盾起', en: 'Indicative dealer prices from VND 193,469' },
+    ],
+    specs: [
+      { vi: 'Mã sản phẩm: 66132, 66162, 98061, 86810, JH-0145, JH-698, JH-0125, JH-0134, JH-0135, JH-0124, JH-86811, YS-C01, JH-87021, YS-K02, 66022-10, 8232X', zh: '型号：66132、66162、98061、86810、JH-0145、JH-698、JH-0125、JH-0134、JH-0135、JH-0124、JH-86811、YS-C01、JH-87021、YS-K02、66022-10、8232X', en: 'Models: 66132, 66162, 98061, 86810, JH-0145, JH-698, JH-0125, JH-0134, JH-0135, JH-0124, JH-86811, YS-C01, JH-87021, YS-K02, 66022-10, 8232X' },
+      { vi: 'Chất liệu: Kẽm, Inox 304, Inox 201 hoặc Crom', zh: '材质：锌合金、304 不锈钢、201 不锈钢或铬', en: 'Materials: Zinc alloy, 304 stainless steel, 201 stainless steel, or chrome' },
+      { vi: 'Giá đại lý tham khảo: 193.469đ - 602.480đ', zh: '经销商参考价：193,469 - 602,480 越南盾', en: 'Indicative dealer prices: VND 193,469 - 602,480' },
+    ],
+  },
 ];
+
+export const products: Product[] = productEntries.map((product) => ({
+  ...product,
+  slug: product.slug ?? `${slugify(product.name.en)}-${product.number.toLowerCase()}`,
+  description: product.description ?? product.highlights[0],
+  price: product.price ?? (product.hasDealerPrice ? product.highlights[1] : contactPrice),
+}));

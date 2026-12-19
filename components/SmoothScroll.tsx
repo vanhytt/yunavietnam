@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import Lenis from 'lenis';
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
     // Initialize Lenis with premium smooth scroll parameters
-    lenisRef.current = new Lenis({
+    const lenis = new Lenis({
       lerp: 0.08,
       duration: 1.2,
       smoothWheel: true,
@@ -17,6 +15,17 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       infinite: false,
     });
     const scrollOffset = 80;
+    let resizeFrameId = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      if (resizeFrameId) return;
+      resizeFrameId = requestAnimationFrame(() => {
+        lenis.resize();
+        resizeFrameId = 0;
+      });
+    });
+    resizeObserver.observe(document.body);
+    const main = document.querySelector('main');
+    if (main) resizeObserver.observe(main);
 
     // Handle anchor links with the same offset as scroll-mt-20.
     const handleHashChange = () => {
@@ -27,7 +36,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           // Wait for DOM update
           setTimeout(() => {
             const targetPosition = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
-            lenisRef.current?.scrollTo(targetPosition, { immediate: true });
+            lenis.scrollTo(targetPosition, { immediate: true });
           }, 100);
         }
       }
@@ -52,7 +61,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           if (targetElement) {
             e.preventDefault();
             const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - scrollOffset;
-            lenisRef.current?.scrollTo(targetPosition, { duration: 1.2 });
+            lenis.scrollTo(targetPosition, { duration: 1.2 });
             // Update URL without triggering full page reload
             history.pushState(null, '', hash);
           }
@@ -65,14 +74,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     // Animation frame loop
     let animationFrameId: number;
     const raf = (time: number) => {
-      lenisRef.current?.raf(time);
+      lenis.raf(time);
       animationFrameId = requestAnimationFrame(raf);
     };
     animationFrameId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      lenisRef.current?.destroy();
+      cancelAnimationFrame(resizeFrameId);
+      resizeObserver.disconnect();
+      lenis.destroy();
       window.removeEventListener('hashchange', handleHashChange);
       document.removeEventListener('click', handleClick);
     };
